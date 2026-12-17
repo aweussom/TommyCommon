@@ -17,10 +17,7 @@ for s in (sys.stdout, sys.stderr):
 
 GROUPS = [  # heading, what it is, [(file, name)]
     ("TommyGrand: samplet i sin helhet", "Flygelet har 16 anslagsnivåer og nå resonans i de åpne strengene. Uprightet er et Kawai med 2 nivåer.", [("TommyGrand-salamander_full", "Salamander Grand"), ("TommyGrand-upright_full", "Upright Piano")]),
-    ("TommyGrand: lette pianoer", "Bare anslaget er samplet, utklingingen er beregnet.",
-     [("TommyGrand-splendid_hybrid", "Splendid Grand"), ("TommyGrand-salamander", "Salamander Light"), ("TommyGrand-upright", "Upright Light")]),
-    ("TommyGrand: modellerte flygler", "Ingen samples. Tunge for CPU-en.",
-     [(f"TommyGrand-{n.lower()}", f"{n} Grand") for n in ("Concert", "Studio", "Velvet", "Chamber", "Stage", "Gallery", "Nocturne", "Walnut", "Session", "Brass")]),
+    ("TommyGrand: lett upright", "Bare anslaget er samplet. Brukes til honky-tonk og filt.", [("TommyGrand-upright", "Upright Light")]),
     ("TommyTines: elpiano", "Fysiske modeller. Clavineten har samplet anslag.",
      [("TommyTines-mark1", "Rhodes Mark I"), ("TommyTines-mark2", "Rhodes Mark II"), ("TommyTines-mark5", "Rhodes Mark V"), ("TommyTines-mark7", "Rhodes Mark 7"),
       ("TommyTines-mark8", "Rhodes Mark 8"), ("TommyTines-sparkletop", "Rhodes Sparkle Top"), ("TommyTines-wurli", "Wurlitzer 200A"),
