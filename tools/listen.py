@@ -23,6 +23,13 @@ SONG_VERBS = [VERBS[0], ("now", "Hallen som brukes i dag"), *VERBS[1:]]
 CHAINS = [("dry", "Uten master"), ("air", "Air4"), ("nc3", "Air4 + NC-17, LOUDER 3 dB"), ("nc6", "Air4 + NC-17, LOUDER 6 dB"), ("glue", "Limkompressor (ButterComp2) + Air4"),
           ("gluenc3", "Limkompressor + Air4 + NC-17, 3 dB"), ("tape", "Tape (ToTape9) + Air4"), ("tapenc3", "Tape + Air4 + NC-17, 3 dB")]
 GROUPS = [  # heading, what it is, [(file, name)]
+    ("I NATT: TommyFX, modulasjon på Rhodes", "Den ferdige pluginen, ikke prototypen. Alle like sterke. Ekkoet er 1/8 punktert ved 120 bpm, ping-pong.",
+     [(f"TommyFX-mod-rhodes-{i}", n) for i, n in (("dry", "Tørr"), ("chorus", "Chorus"), ("flanger", "Flanger"), ("phaser", "Phaser"), ("tremolo", "Tremolo"), ("autopan", "Auto-pan"), ("delay", "Delay"))]),
+    ("I NATT: TommyFX, Clavinet", "Wah-en åpner seg etter hvor hardt du slår.", [(f"TommyFX-mod-clav-{i}", n) for i, n in (("dry", "Tørr"), ("wah", "Wah"), ("phaser", "Phaser"))]),
+    ("I NATT: TommyFX, de sju klangene på flygel", "Standardinnstillinger: lengde 40 %, nivå 25 %. Klangene er jevnet ut til omtrent samme styrke.",
+     [(f"TommyFX-hall-piano-{i}", n) for i, n in (("dry", "Tørr"), ("cathedral", "Cathedral"), ("guitarhall", "Guitar Hall"), ("verbity", "Verbity"), ("plate140", "Plate 140"), ("plate240", "Plate 240"), ("platea", "Plate A"), ("woodroom", "Wood Room"))]),
+    ("I NATT: TommyFX på trommer", "90sGuitarPop. Hør etter basstromma: med lavkutt 200 Hz holder den seg utenfor klangen, med 20 Hz går den inn.",
+     [(f"TommyFX-drums-{i}", n) for i, n in (("dry", "Tørr"), ("hall-lowcut200", "Cathedral, lavkutt 200 Hz"), ("hall-lowcut20", "Cathedral, lavkutt 20 Hz"), ("comp", "Kompressor 60 %"), ("eq-presence", "EQ: +4 dB ved 3,5 kHz"))]),
     ("NY: Trommer fra ekte stiler", "«Keyboardet» er et opptak av den ekte varen, med sin egen romklang. «Feil sett» er Revo-utgaven på StandardKit: da blir hi-hat til surdo og scratch.",
      [(f"Drumstil-{g}-{i}", f"{name}: {n}") for g, name in (("gitar", "90sGuitarPop"), ("shuffle", "LovelyShuffle"), ("piano", "ChartPianoShuffle"))
       for i, n in (("genos", "keyboardet selv"), ("revo", "TommyToms, PopDrumKit"), ("std", "gammel utgave, StandardKit"), ("feil", "feil sett"))]),
@@ -88,7 +95,7 @@ def page(folder):
         for file, name in sounds:
             buttons = "".join(
                 f'<button aria-pressed="false" aria-label="{html.escape(name)}, {text}" data-kind="{kind}" data-name="{html.escape(name)}" data-file="/{file}{kind}.wav">{text}</button>'
-                for kind, text in (("", "Spill" if file.startswith(("Leslie", "FX", "TommyToms", "Drumstil")) else "Akkorder"), ("-touch", "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
+                for kind, text in (("", "Spill" if file.startswith(("Leslie", "FX", "TommyToms", "TommyFX", "Drumstil")) else "Akkorder"), ("-touch", "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
             if buttons:
                 rows.append(f'<div class="row"><b>{html.escape(name)}</b>{buttons}</div>')
         if rows:
