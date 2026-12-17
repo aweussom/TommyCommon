@@ -35,6 +35,9 @@ It runs at idle priority on half the cores. The plug-in is one `.vst3` folder wi
 To listen from another machine: `python common/tools/listen.py <folder> <address> 9093` serves what `[.render]` wrote as a web page.
 Give it the Tailscale address, not 0.0.0.0.
 
+To see the panels of installed plug-ins without a host, a sound card or MIDI: build `common\tools\viewer` with `build.ps1`, then run
+`common\tools\viewer\build\viewer_artefacts\Release\viewer.exe <plugin.vst3> ...`.
+
 ## MIDI
 
 CC11 is expression in every instrument (the swell pedal in TommyTone). A program change loads the factory preset of that number only
