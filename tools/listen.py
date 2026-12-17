@@ -15,7 +15,7 @@ from urllib.parse import unquote
 for s in (sys.stdout, sys.stderr):
     s.reconfigure(encoding="utf-8", errors="replace")
 
-LESLIES = [("dry", "Uten Leslie"), ("plugin", "TommyLeslie"), ("ours", "Rotoren i TommyTone"), ("lazy", "LazyWheel, bare rotor"), ("lazyamp", "LazyWheel med forsterker"),
+LESLIES = [("dry", "Uten Leslie"), ("plugin", "TommyLeslie: LazyWheel"), ("plugin1", "TommyLeslie: setBfree"), ("plugin2", "TommyLeslie: Calf"), ("ours", "Rotoren i TommyTone"), ("lazy", "LazyWheel, bare rotor"), ("lazyamp", "LazyWheel med forsterker"),
            ("calf", "Calf (etterbygd)"), ("sim", "LeslieSim (etterbygd)")]
 GROUPS = [  # heading, what it is, [(file, name)]
     ("TommyGrand: samplet i sin helhet", "Flygelet har 16 anslagsnivåer og nå resonans i de åpne strengene. Uprightet er et Kawai med 2 nivåer.", [("TommyGrand-salamander_full", "Salamander Grand"), ("TommyGrand-upright_full", "Upright Piano"), ("TommyGrand-cp80", "Electric Grand CP80")]),
