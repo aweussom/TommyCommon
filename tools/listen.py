@@ -30,6 +30,8 @@ GROUPS = [  # heading, what it is, [(file, name)]
      [("TommyTone-tonewheel", "Tonewheel Organ"), ("TommyTone-restored", "Restored Organ"), ("TommyTone-worn", "Worn Organ")]),
     ("TommyTone: combo- og teaterorgel", "Nye. Registreringene er våre egne, med effektene på.",
      [(f"TommyTone-preset{i}", n) for i, n in ((16, "Combo Vox"), (17, "Combo Vox Vibrato"), (18, "Combo Farfisa"), (19, "Organ A Go Go"), (20, "Theatre Tibia"), (21, "Theatre Full"), (22, "Theatre Soft"))]),
+    ("TommyTone: før og nå", "Før: setBfrees rotor. Nå: Leslie-modell og kabinettforsterker i hvert preset (LazyWheel, unntatt teaterorgelet).",
+     [(f"TommyTone-{w}preset{i}", f"{n}, {'før' if w else 'nå'}") for i, n in ((0, "Ballad"), (1, "Jazz Trio"), (3, "Gospel Shout"), (5, "Rock"), (9, "Soul"), (12, "All Bars Out")) for w in ("old-", "")]),
     ("TommyTines: Rhodes og FM i lag", "Nytt, tenkt for GalaxyEP.", [("TommyTines-preset41", "Galaxy EP"), ("TommyTines-rhodes_fm", "Uten effekter")]),
     ("Leslie på orgel", "Samme frase gjennom hver modell, like sterkt. Sakte først, raskt fra 4 sekunder. TommyLeslie går tilbake til sakte etter 9 sekunder.",
      [(f"Leslie-orgel-{i}", n) for i, n in LESLIES]),
