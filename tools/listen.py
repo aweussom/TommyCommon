@@ -23,7 +23,11 @@ SONG_VERBS = [VERBS[0], ("now", "Hallen som brukes i dag"), *VERBS[1:]]
 CHAINS = [("dry", "Uten master"), ("air", "Air4"), ("nc3", "Air4 + NC-17, LOUDER 3 dB"), ("nc6", "Air4 + NC-17, LOUDER 6 dB"), ("glue", "Limkompressor (ButterComp2) + Air4"),
           ("gluenc3", "Limkompressor + Air4 + NC-17, 3 dB"), ("tape", "Tape (ToTape9) + Air4"), ("tapenc3", "Tape + Air4 + NC-17, 3 dB")]
 GROUPS = [  # heading, what it is, [(file, name)]
-    ("NY: TommyDrum", "Samme lille trommegroove på hvert sett.", [("TommyDrum-127-8-73", "PopDrumKit"), ("TommyDrum-127-0-0", "StandardKit")]),
+    ("NY: Trommer fra ekte stiler", "Samme stil i to utgaver, hver skrevet for sitt sett, med svake slag på skarptromma. «Feil sett» er Revo-utgaven på StandardKit: da blir hi-hat til surdo og scratch.",
+     [(f"Drumstil-{i}", n) for i, n in (("gitar-revo", "90sGuitarPop, Revo-utgaven på PopDrumKit"), ("gitar-std", "90sGuitarPop, gammel utgave på StandardKit"), ("gitar-feil", "90sGuitarPop, feil sett"),
+                                        ("shuffle-revo", "LovelyShuffle, Revo-utgaven på PopDrumKit"), ("shuffle-std", "LovelyShuffle, gammel utgave på StandardKit"), ("shuffle-feil", "LovelyShuffle, feil sett"),
+                                        ("piano-revo", "ChartPianoShuffle på PopDrumKit, mange svake slag"), ("piano-feil", "ChartPianoShuffle, feil sett"))]),
+    ("TommyDrum: testgroove", "Et enkelt mønster skrevet for testen, ikke fra en stil.", [("TommyDrum-127-8-73", "PopDrumKit"), ("TommyDrum-127-0-0", "StandardKit")]),
     ("NY: Master, rockelåt", "Alle er like sterke her, så du hører klangen og ikke volumet. Hør etter stortromma og bassen.", [(f"FX-master-bv-{i}", n) for i, n in CHAINS]),
     ("NY: Master, akustisk låt", "Det samme på en låt med piano og akustiske gitarer.", [(f"FX-master-ww-{i}", n) for i, n in CHAINS]),
     ("NY: Klang i rockelåten", "Trommer og bass er uten. Klangen er løftet til 15 dB under resten, mye mer enn i den ferdige miksen, for at forskjellene skal høres.", [(f"FX-klang-bv-{i}", n) for i, n in SONG_VERBS]),
@@ -85,7 +89,7 @@ def page(folder):
         for file, name in sounds:
             buttons = "".join(
                 f'<button aria-pressed="false" aria-label="{html.escape(name)}, {text}" data-kind="{kind}" data-name="{html.escape(name)}" data-file="/{file}{kind}.wav">{text}</button>'
-                for kind, text in (("", "Spill" if file.startswith(("Leslie", "FX", "TommyDrum")) else "Akkorder"), ("-touch", "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
+                for kind, text in (("", "Spill" if file.startswith(("Leslie", "FX", "TommyDrum", "Drumstil")) else "Akkorder"), ("-touch", "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
             if buttons:
                 rows.append(f'<div class="row"><b>{html.escape(name)}</b>{buttons}</div>')
         if rows:
