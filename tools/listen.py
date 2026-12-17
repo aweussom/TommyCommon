@@ -25,8 +25,8 @@ CHAINS = [("dry", "Uten master"), ("air", "Air4"), ("nc3", "Air4 + NC-17, LOUDER
 GROUPS = [  # heading, what it is, [(file, name)]
     ("NY: Trommer fra ekte stiler", "«Keyboardet» er et opptak av den ekte varen, med sin egen romklang. «Feil sett» er Revo-utgaven på StandardKit: da blir hi-hat til surdo og scratch.",
      [(f"Drumstil-{g}-{i}", f"{name}: {n}") for g, name in (("gitar", "90sGuitarPop"), ("shuffle", "LovelyShuffle"), ("piano", "ChartPianoShuffle"))
-      for i, n in (("genos", "keyboardet selv"), ("revo", "TommyDrum, PopDrumKit"), ("std", "gammel utgave, StandardKit"), ("feil", "feil sett"))]),
-    ("TommyDrum: testgroove", "Et enkelt mønster skrevet for testen, ikke fra en stil.", [("TommyDrum-127-8-73", "PopDrumKit"), ("TommyDrum-127-0-0", "StandardKit")]),
+      for i, n in (("genos", "keyboardet selv"), ("revo", "TommyToms, PopDrumKit"), ("std", "gammel utgave, StandardKit"), ("feil", "feil sett"))]),
+    ("TommyToms: testgroove", "Et enkelt mønster skrevet for testen, ikke fra en stil.", [("TommyToms-127-8-73", "PopDrumKit"), ("TommyToms-127-0-0", "StandardKit")]),
     ("NY: Master, rockelåt", "Alle er like sterke her, så du hører klangen og ikke volumet. Hør etter stortromma og bassen.", [(f"FX-master-bv-{i}", n) for i, n in CHAINS]),
     ("NY: Master, akustisk låt", "Det samme på en låt med piano og akustiske gitarer.", [(f"FX-master-ww-{i}", n) for i, n in CHAINS]),
     ("NY: Klang i rockelåten", "Trommer og bass er uten. Klangen er løftet til 15 dB under resten, mye mer enn i den ferdige miksen, for at forskjellene skal høres.", [(f"FX-klang-bv-{i}", n) for i, n in SONG_VERBS]),
@@ -88,7 +88,7 @@ def page(folder):
         for file, name in sounds:
             buttons = "".join(
                 f'<button aria-pressed="false" aria-label="{html.escape(name)}, {text}" data-kind="{kind}" data-name="{html.escape(name)}" data-file="/{file}{kind}.wav">{text}</button>'
-                for kind, text in (("", "Spill" if file.startswith(("Leslie", "FX", "TommyDrum", "Drumstil")) else "Akkorder"), ("-touch", "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
+                for kind, text in (("", "Spill" if file.startswith(("Leslie", "FX", "TommyToms", "Drumstil")) else "Akkorder"), ("-touch", "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
             if buttons:
                 rows.append(f'<div class="row"><b>{html.escape(name)}</b>{buttons}</div>')
         if rows:
