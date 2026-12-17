@@ -28,6 +28,7 @@ It runs at idle priority on half the cores. The plug-in is one `.vst3` folder wi
 |---|---|
 | `[.snapshot]` | pictures of the panel |
 | `[.render]` | a WAV of every instrument |
+| `[.renderpresets]` | WAVs of the factory presets in `TOMMY_PRESETS` ("16 17") |
 | `[.cpu]` | load per instrument |
 | `[.levels]` | levels (organ) |
 

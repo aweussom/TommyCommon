@@ -371,3 +371,35 @@ TEST_CASE ("The level of every factory preset", "[.presetlevels]")
         render (plugin, 2.0, { { 0.0, juce::MidiMessage::allNotesOff (1) } });
     }
 }
+
+// WAV files of factory presets with their effects: TOMMY_OUT=<folder> TOMMY_PRESETS="16 17" Tests "[.renderpresets]"
+TEST_CASE ("Render factory presets to files", "[.renderpresets]")
+{
+    const auto folder = outFolder();
+    PluginProcessor plugin;
+    start (plugin, 48000.0);
+    for (const auto& k : juce::StringArray::fromTokens (juce::SystemStats::getEnvironmentVariable ("TOMMY_PRESETS", {}), false))
+    {
+        plugin.presets().loadFactory (k.getIntValue());
+        REQUIRE (waitForInstrument (plugin));
+        render (plugin, 0.5, {});
+        std::vector<Event> score;
+        double t = 0.0;
+        auto play = [&score] (double at, double length, int note) {
+            score.push_back ({ at, juce::MidiMessage::noteOn (1, note, juce::uint8 (90)) });
+            score.push_back ({ at + length, juce::MidiMessage::noteOff (1, note) });
+        };
+        for (const auto& chord : { std::array { 48, 60, 64, 67 }, std::array { 53, 60, 65, 69 }, std::array { 55, 59, 62, 67 }, std::array { 48, 60, 64, 67 } })
+        {
+            for (const int note : chord)
+                play (t, 1.4, note);
+            t += 1.5;
+        }
+        for (const int note : { 67, 69, 71, 72, 76, 74, 72, 71, 69, 67, 72 })
+        {
+            play (t, note == 72 && t > 8.5 ? 1.5 : 0.23, note);
+            t += 0.25;
+        }
+        writeWav (folder.getChildFile (juce::String (tw::product().name) + "-preset" + k + ".wav"), render (plugin, t + 2.5, score), 48000.0);
+    }
+}
