@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // viewer [--sound] <plugin.vst3> ... - a window for each. Without --sound the plug-ins run into memory and no sound card or MIDI port is opened.
 // viewer --check <plugin.vst3> ... - no window, no sound: plays a key on every instrument of the finished plug-in and fails if one is silent.
+// viewer --check --programs=127/0/0,126/8/45 <plugin.vst3> - the same for kits chosen by bank MSB/LSB and program; tells the level, silent or not.
 // The tests cannot see that: they are a program of their own, with their own copy of everything linked in.
 // With --sound they play through Windows' default output (shared, so other programs keep theirs), and the MIDI keyboards play the window in front.
 #include <juce_audio_utils/juce_audio_utils.h>
@@ -100,7 +101,7 @@ struct Viewer final : juce::JUCEApplication
     const juce::String getApplicationName() override { return "viewer"; }
     const juce::String getApplicationVersion() override { return "0.1"; }
     bool moreThanOneInstanceAllowed() override { return true; }
-    static bool check (juce::AudioPluginInstance& p)
+    static bool check (juce::AudioPluginInstance& p, const juce::StringArray& programs)
     {
         constexpr int n = 480;
         p.setRateAndBufferSizeDetails (48000.0, n);
@@ -128,6 +129,24 @@ struct Viewer final : juce::JUCEApplication
             }
             return peak;
         };
+        for (const auto& address : programs)
+        {
+            const auto parts = juce::StringArray::fromTokens (address, "/", {});
+            juce::MidiBuffer midi;
+            midi.addEvent (juce::MidiMessage::controllerEvent (1, 0, parts[0].getIntValue()), 0);
+            midi.addEvent (juce::MidiMessage::controllerEvent (1, 32, parts[1].getIntValue()), 0);
+            midi.addEvent (juce::MidiMessage::programChange (1, parts[2].getIntValue()), 0);
+            b.clear();
+            p.processBlock (b, midi);
+            run (5.0, 0);
+            for (const int key : { 36, 38, 42 })
+                std::fprintf (stderr, "%s: program %s key %d %.1f dB\n", p.getName().toRawUTF8(), address.toRawUTF8(), key, juce::Decibels::gainToDecibels (run (1.0, key)));
+        }
+        if (!programs.isEmpty())
+        {
+            p.releaseResources();
+            return true;
+        }
         juce::AudioProcessorParameter* choice = nullptr;
         for (auto* q : p.getParameters())
             if (q->getName (64) == "Instrument")
@@ -165,6 +184,10 @@ struct Viewer final : juce::JUCEApplication
             if (d != nullptr)
                 player->rate = d->getCurrentSampleRate(), player->block = d->getCurrentBufferSizeSamples();
         }
+        juce::StringArray programs;
+        for (const auto& a : getCommandLineParameterArray())
+            if (a.startsWith ("--programs="))
+                programs.addTokens (a.fromFirstOccurrenceOf ("=", false, false), ",", {});
         int place = 0;
         for (const auto& file : getCommandLineParameterArray())
         {
@@ -182,7 +205,7 @@ struct Viewer final : juce::JUCEApplication
             }
             if (checking)
             {
-                if (!check (*p))
+                if (!check (*p, programs))
                     setApplicationReturnValue (1);
                 continue;
             }
