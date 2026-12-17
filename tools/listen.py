@@ -17,7 +17,22 @@ for s in (sys.stdout, sys.stderr):
 
 LESLIES = [("dry", "Uten Leslie"), ("plugin", "TommyLeslie: LazyWheel"), ("plugin1", "TommyLeslie: setBfree"), ("plugin2", "TommyLeslie: Calf"), ("ours", "Rotoren i TommyTone"), ("lazy", "LazyWheel, bare rotor"), ("lazyamp", "LazyWheel med forsterker"),
            ("calf", "Calf (etterbygd)"), ("sim", "LeslieSim (etterbygd)")]
+VERBS = [("dry", "Tørt"), ("kCathedral5", "Hall: kCathedral5"), ("kGuitarHall2", "Hall: kGuitarHall2"), ("Verbity2", "Hall: Verbity2"), ("kPlate140", "Plate: kPlate140"),
+         ("kPlate240", "Plate: kPlate240"), ("kPlateA", "Plate: kPlateA"), ("kWoodRoom", "Rom: kWoodRoom")]
+SONG_VERBS = [VERBS[0], ("now", "Hallen som brukes i dag"), *VERBS[1:]]
+CHAINS = [("dry", "Uten master"), ("air", "Air4"), ("nc3", "Air4 + NC-17, LOUDER 3 dB"), ("nc6", "Air4 + NC-17, LOUDER 6 dB"), ("glue", "Limkompressor (ButterComp2) + Air4"),
+          ("gluenc3", "Limkompressor + Air4 + NC-17, 3 dB"), ("tape", "Tape (ToTape9) + Air4"), ("tapenc3", "Tape + Air4 + NC-17, 3 dB")]
 GROUPS = [  # heading, what it is, [(file, name)]
+    ("NY: Master, rockelåt", "Alle er like sterke her, så du hører klangen og ikke volumet. Hør etter stortromma og bassen.", [(f"FX-master-bv-{i}", n) for i, n in CHAINS]),
+    ("NY: Master, akustisk låt", "Det samme på en låt med piano og akustiske gitarer.", [(f"FX-master-ww-{i}", n) for i, n in CHAINS]),
+    ("NY: Klang i rockelåten", "Trommer og bass er uten. Klangen er løftet til 15 dB under resten, mye mer enn i den ferdige miksen, for at forskjellene skal høres.", [(f"FX-klang-bv-{i}", n) for i, n in SONG_VERBS]),
+    ("NY: Klang i den akustiske låten", "Som over. Pianoet har sitt eget rom.", [(f"FX-klang-ww-{i}", n) for i, n in SONG_VERBS]),
+    ("NY: Klang på flygel", "Airwindows-klanger, stilt til samme styrke og omtrent samme lengde (ca. 2 sekunder, rommet ca. 0,7).", [(f"FX-klang-piano-{i}", n) for i, n in VERBS]),
+    ("NY: Klang på Rhodes", "Det samme med Rhodes Mark I.", [(f"FX-klang-rhodes-{i}", n) for i, n in VERBS]),
+    ("NY: Modulasjon og delay på Rhodes", "«Vår» er en ny prototype der alle deler én LFO.",
+     [(f"FX-mod-rhodes-{i}", n) for i, n in (("dry", "Tørt"), ("chorus", "Chorus, vår"), ("chorus-sc", "Chorus, StereoChorus"), ("chorus-ce", "Chorus, ChorusEnsemble"), ("flanger", "Flanger, vår"),
+                                            ("phaser", "Phaser, vår"), ("tremolo", "Tremolo, vår"), ("tremolo-aw", "Tremolo, Airwindows"), ("autopan", "Autopan, vår"), ("delay", "Delay i takt, vår"))]),
+    ("NY: Wah og phaser på Clavinet", "Wah-en åpner seg etter hvor hardt du slår.", [(f"FX-mod-clav-{i}", n) for i, n in (("dry", "Tørt"), ("wah", "Wah, vår"), ("phaser", "Phaser, vår"))]),
     ("TommyGrand: samplet i sin helhet", "Flygelet har 16 anslagsnivåer og nå resonans i de åpne strengene. Uprightet er et Kawai med 2 nivåer.", [("TommyGrand-salamander_full", "Salamander Grand"), ("TommyGrand-upright_full", "Upright Piano"), ("TommyGrand-cp80", "Electric Grand CP80")]),
     ("TommyGrand: lett upright", "Bare anslaget er samplet. Brukes til honky-tonk og filt.", [("TommyGrand-upright", "Upright Light")]),
     ("TommyTines: elpiano", "Fysiske modeller. Clavineten har samplet anslag.",
@@ -69,14 +84,14 @@ def page(folder):
         for file, name in sounds:
             buttons = "".join(
                 f'<button aria-pressed="false" aria-label="{html.escape(name)}, {text}" data-kind="{kind}" data-name="{html.escape(name)}" data-file="/{file}{kind}.wav">{text}</button>'
-                for kind, text in (("", "Spill" if file.startswith("Leslie") else "Akkorder"), ("-touch", "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
+                for kind, text in (("", "Spill" if file.startswith(("Leslie", "FX")) else "Akkorder"), ("-touch", "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
             if buttons:
                 rows.append(f'<div class="row"><b>{html.escape(name)}</b>{buttons}</div>')
         if rows:
             out.append(f"<h2>{html.escape(heading)}</h2><p>{html.escape(about)}</p>" + "".join(rows))
     return f"""<!DOCTYPE html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tommy-instrumentene</title><style>{STYLE}</style></head><body><main><h1>Tommy-instrumentene</h1>
-<p>Ingen romklang eller effekter, bortsett fra orgelets roterende høyttaler. Bytter du instrument mens det spiller, fortsetter det nye på samme sted, så du kan sammenligne direkte.</p>
+<p>Effektprøvene står først. Instrumentene under er uten romklang og effekter, bortsett fra orgelets roterende høyttaler. Bytter du instrument mens det spiller, fortsetter det nye på samme sted, så du kan sammenligne direkte.</p>
 <p>«Anslag og pedal»: samme tone fra svakt til sterkt, så bass og diskant, så en arpeggio med pedalen nede.</p>
 {''.join(out)}</main><footer><div><span id="now" aria-live="polite">Velg et instrument</span> &nbsp; <label><input type="checkbox" id="loop"> Gjenta</label>
 <audio controls preload="none"></audio></div></footer><script>{SCRIPT}</script></body></html>""".encode("utf-8")
