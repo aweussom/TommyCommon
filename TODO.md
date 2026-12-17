@@ -7,7 +7,10 @@
   the banks and kits inside. Its VST3 validator part was not run. Run it again before a release.
 - MIDI Program Change can be switched only in the host's parameter list, not on the panel.
 
-## TommyMaster and TommyFX (planned 2026-12-17, nothing built)
+## TommyMaster and TommyFX (planned 2026-12-17)
+
+- **TommyFX built 2026-12-18** (`effects/TommyFX`, private repo, tests and pluginval level 10 pass): **not heard and not installed**. The
+  listening page has examples (groups marked I NATT). Install when the user says yes.
 
 - The user wants Airwindows' source (MIT) inside our own plug-ins: fewer installers.
 - TommyFX: hall/plate, chorus, flanger, phaser, tremolo/autopan, wah, delay in tempo, compressor, presence, equalizer. Amplifiers wait for a guitar.
