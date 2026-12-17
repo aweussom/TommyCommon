@@ -241,6 +241,20 @@ TEST_CASE ("Editor snapshot", "[.snapshot]")
             render (plugin, 0.1, { { 0.0, juce::MidiMessage::noteOn (1, 60, juce::uint8 (100)) } });
             picture (tw::instrumentId (i));
         }
+    // the module with the most controls, opened with a click: they must all have room
+    const auto& modules = tw::product().modules;
+    const auto most = std::max_element (modules.begin(), modules.end(), [] (const auto& x, const auto& y) { return x.items.size() < y.items.size(); });
+    if (most != modules.end())
+        for (auto* c : findAll<juce::Component> (*editor))
+            if (c->getName() == "module " + juce::String (most->title))
+            {
+                const auto now = juce::Time::getCurrentTime();
+                const juce::Point<float> at (20.0f, 60.0f);
+                const juce::MouseEvent click (juce::Desktop::getInstance().getMainMouseSource(), at, juce::ModifierKeys::leftButtonModifier, 0, 0, 0, 0, 0, c, c, now, at, now, 1, false);
+                c->mouseUp (click);
+                picture ("module");
+                break;
+            }
     for (auto* b : findAll<juce::Button> (*editor))
         if (b->getTooltip().startsWith ("About"))
             b->onClick();

@@ -912,6 +912,7 @@ PluginEditor::PluginEditor (PluginProcessor& p)
         const int index = int (fxModules_.size());
         fxModules_.push_back (std::make_unique<FxModule> (state, utf8 (m.title), m.valueId, utf8 (m.valueName), utf8 (m.fixed), m.switchId,
             m.underChain, [this, index] { openDetails (index); }));
+        fxModules_.back()->setName ("module " + utf8 (m.title));
         canvas_.addAndMakeVisible (*fxModules_.back());
         fxSections_.push_back (std::make_unique<tw::Section> (utf8 (m.title), state, m.switchId));
         canvas_.addChildComponent (*fxSections_.back());

@@ -96,6 +96,7 @@ struct FactoryPreset
 };
 
 // a CC that moves a live control, at the sample it arrives. A choice or a toggle is a switch: below 64 low, from 64 high.
+// One CC may have several links.
 struct CcLink
 {
     int cc;
