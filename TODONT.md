@@ -14,3 +14,10 @@ notes give about 3 GB of memory for the largest. On Windows a resource does it a
 ## A picture behind the panels
 
 **Verdict: no** (the user, 2026-12-17: no photorealism). ToneWerk had one; removed with its credit.
+
+## Trusting the tests and pluginval for the finished plug-in
+
+**Verdict: not enough** (2026-12-17). The sound banks of the Clavinet and Upright Light were linked into the static library JUCE makes of the shared code,
+and the linker dropped them from the DLL. The tests passed (a program of their own, with the banks in), pluginval 1.0.4 at level 10 passed (it does not
+ask for sound), and both instruments were silent in every host. The only sign was "hybrid bank: too small" in pluginval's log. Now `viewer --check` plays
+every instrument of the finished plug-in, and `build.ps1 -Test` runs it.

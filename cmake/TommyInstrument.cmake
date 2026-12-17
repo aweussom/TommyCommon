@@ -45,7 +45,7 @@ function(tommy_instrument name)
   # the plug-in and the tests compile the same sources
   add_library(TommyShell INTERFACE)
   file(GLOB shell CONFIGURE_DEPENDS "${TOMMY_COMMON}/source/*.cpp")
-  target_sources(TommyShell INTERFACE ${shell} ${T_SOURCES} ${TOMMY_RESOURCES})
+  target_sources(TommyShell INTERFACE ${shell} ${T_SOURCES})
   target_include_directories(TommyShell INTERFACE "${TOMMY_COMMON}/source" "${TOMMY_COMMON}/api")
   target_compile_options(TommyShell INTERFACE /utf-8 /Zc:__cplusplus /Zc:preprocessor /bigobj)
   target_compile_definitions(TommyShell INTERFACE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0
@@ -53,13 +53,15 @@ function(tommy_instrument name)
   target_link_libraries(TommyShell INTERFACE ${T_ENGINE} mk8fx TommyAssets juce::juce_audio_utils juce::juce_audio_processors
     juce::juce_dsp juce::juce_gui_basics juce::juce_gui_extra juce::juce_recommended_config_flags)
   target_link_libraries(${name} PRIVATE TommyShell)
+  # into the DLL itself: ${name} is a static library, and a linker takes no resource out of one
+  target_sources(${name}_VST3 PRIVATE ${TOMMY_RESOURCES})
 
   if(TOMMY_TESTS)
     include(FetchContent)
     FetchContent_Declare(Catch2 GIT_REPOSITORY https://github.com/catchorg/Catch2.git GIT_TAG v3.8.1 GIT_SHALLOW TRUE)
     FetchContent_MakeAvailable(Catch2)
     file(GLOB tests CONFIGURE_DEPENDS "${TOMMY_COMMON}/tests/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp")
-    add_executable(Tests ${tests})
+    add_executable(Tests ${tests} ${TOMMY_RESOURCES})
     target_link_libraries(Tests PRIVATE TommyShell Catch2::Catch2)
     target_compile_definitions(Tests PRIVATE JucePlugin_Name="${name}" JUCE_STANDALONE_APPLICATION=0
       JUCE_MODAL_LOOPS_PERMITTED=1 _CRT_SECURE_NO_WARNINGS)

@@ -4,7 +4,7 @@
 #   tommy_hybrid_engine(BANKS engine/banks/clav.bank ...)     the file's name (clav, splendid, upright, salamander) is the bank
 #
 # Makes the library `hybrid` and sets TOMMY_RESOURCES: the resource script with the banks, which the plug-in and the tests compile
-# (a resource in a static library would be lost).
+# (a resource in a static library is lost, without a word from the linker: 2026-12-17).
 function(tommy_hybrid_engine)
   cmake_parse_arguments(H "" "" "BANKS" ${ARGN})
   set(dir "${TOMMY_COMMON}/hybrid")

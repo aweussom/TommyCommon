@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // viewer [--sound] <plugin.vst3> ... - a window for each. Without --sound the plug-ins run into memory and no sound card or MIDI port is opened.
-// With it they play through Windows' default output (shared, so other programs keep theirs), and the MIDI keyboards play the window in front.
+// viewer --check <plugin.vst3> ... - no window, no sound: plays a key on every instrument of the finished plug-in and fails if one is silent.
+// The tests cannot see that: they are a program of their own, with their own copy of everything linked in.
+// With --sound they play through Windows' default output (shared, so other programs keep theirs), and the MIDI keyboards play the window in front.
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <juce_gui_basics/juce_gui_basics.h>
 
@@ -98,9 +100,60 @@ struct Viewer final : juce::JUCEApplication
     const juce::String getApplicationName() override { return "viewer"; }
     const juce::String getApplicationVersion() override { return "0.1"; }
     bool moreThanOneInstanceAllowed() override { return true; }
+    static bool check (juce::AudioPluginInstance& p)
+    {
+        constexpr int n = 480;
+        p.setRateAndBufferSizeDetails (48000.0, n);
+        p.prepareToPlay (48000.0, n);
+        juce::AudioBuffer<float> b (juce::jmax (p.getTotalNumInputChannels(), p.getTotalNumOutputChannels()), n);
+        double phase = 0;
+        auto run = [&] (double seconds, int note) // in real time: the instruments are built in the background
+        {
+            float peak = 0;
+            for (int i = 0; i < int (seconds * 100); ++i)
+            {
+                juce::MidiBuffer midi;
+                b.clear();
+                if (note > 0 && i == 0)
+                    midi.addEvent (juce::MidiMessage::noteOn (1, note, juce::uint8 (100)), 0);
+                if (note > 0 && i == int (seconds * 80))
+                    midi.addEvent (juce::MidiMessage::noteOff (1, note), 0);
+                if (note > 0 && p.getTotalNumInputChannels() > 0) // an effect gets a tone
+                    for (int s = 0; s < n; ++s, phase += 0.0576)
+                        for (int c = 0; c < p.getTotalNumInputChannels(); ++c)
+                            b.setSample (c, s, 0.1f * float (std::sin (phase)));
+                p.processBlock (b, midi);
+                peak = juce::jmax (peak, b.getMagnitude (0, n));
+                juce::MessageManager::getInstance()->runDispatchLoopUntil (note > 0 ? 1 : 5);
+            }
+            return peak;
+        };
+        juce::AudioProcessorParameter* choice = nullptr;
+        for (auto* q : p.getParameters())
+            if (q->getName (64) == "Instrument")
+                choice = q;
+        const int count = choice != nullptr ? choice->getNumSteps() : 1;
+        bool good = true;
+        for (int i = 0; i < count; ++i)
+        {
+            if (choice != nullptr)
+                choice->setValueNotifyingHost (count > 1 ? float (i) / float (count - 1) : 0.0f);
+            float peak = 0;
+            for (int tries = 0; tries < 4 && peak < 1e-3f; ++tries)
+            {
+                run (1.0, 0);
+                peak = run (1.0, 60);
+            }
+            good = good && peak >= 1e-3f;
+            std::fprintf (stderr, "%s: %s %.1f dB%s\n", p.getName().toRawUTF8(), choice != nullptr ? choice->getCurrentValueAsText().toRawUTF8() : "", juce::Decibels::gainToDecibels (peak), peak >= 1e-3f ? "" : "  SILENT");
+        }
+        p.releaseResources();
+        return good;
+    }
     void initialise (const juce::String&) override
     {
         juce::VST3PluginFormat format;
+        const bool checking = getCommandLineParameterArray().contains ("--check");
         const bool sound = getCommandLineParameterArray().contains ("--sound");
         if (sound)
         {
@@ -115,7 +168,7 @@ struct Viewer final : juce::JUCEApplication
         int place = 0;
         for (const auto& file : getCommandLineParameterArray())
         {
-            if (file == "--sound")
+            if (file.startsWith ("--"))
                 continue;
             juce::OwnedArray<juce::PluginDescription> found;
             format.findAllTypesForFile (found, file.unquoted());
@@ -124,6 +177,13 @@ struct Viewer final : juce::JUCEApplication
             if (p == nullptr)
             {
                 std::fprintf (stderr, "cannot open %s %s\n", file.toRawUTF8(), error.toRawUTF8());
+                setApplicationReturnValue (1);
+                continue;
+            }
+            if (checking)
+            {
+                if (!check (*p))
+                    setApplicationReturnValue (1);
                 continue;
             }
             auto* w = windows.add (new Window (std::move (p), sound, player != nullptr ? player->rate : 48000.0, player != nullptr ? player->block : 480, [this] (Window* x) {

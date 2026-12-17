@@ -3,7 +3,7 @@
 Builds one of the instruments: VST3, Windows 11, MSVC from the Visual Studio 2022 Build Tools.
 
   pwsh -File common\build.ps1 elpiano\TommyTines            build
-  pwsh -File common\build.ps1 elpiano\TommyTines -Test      build and run the tests (no sound card, no MIDI port is opened)
+  pwsh -File common\build.ps1 elpiano\TommyTines -Test      build, run the tests, play every instrument of the finished plug-in (no sound card, no MIDI port is opened)
   pwsh -File common\build.ps1 elpiano\TommyTines -Install   build and copy the plug-in to the user's VST3 folder
 
 Runs at idle priority, so a recording on the same machine is left in peace.
@@ -47,6 +47,13 @@ $plugin = Join-Path $build "${name}_artefacts\Release\VST3\$name.vst3"
 if ($Test) {
     & "$build\Tests.exe"
     if ($LASTEXITCODE) { throw 'Tests failed' }
+    # the tests are a program of their own; this is the plug-in as a host gets it
+    $viewer = Join-Path $PSScriptRoot 'tools\viewer\build\viewer_artefacts\Release\viewer.exe'
+    if (Test-Path $viewer) {
+        & $viewer --check $plugin 2>&1 | ForEach-Object { "$_" }
+        if ($LASTEXITCODE) { throw 'The finished plug-in has a silent instrument' }
+    }
+    else { Write-Warning 'The finished plug-in was not played: build common\tools\viewer first' }
 }
 if ($Install) {
     $folder = Join-Path $env:LOCALAPPDATA 'Programs\Common\VST3'
