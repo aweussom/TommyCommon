@@ -15,15 +15,22 @@ from urllib.parse import unquote
 for s in (sys.stdout, sys.stderr):
     s.reconfigure(encoding="utf-8", errors="replace")
 
+LESLIES = [("dry", "Uten Leslie"), ("plugin", "TommyLeslie"), ("ours", "Rotoren i TommyTone"), ("lazy", "LazyWheel, bare rotor"), ("lazyamp", "LazyWheel med forsterker"),
+           ("calf", "Calf (etterbygd)"), ("sim", "LeslieSim (etterbygd)")]
 GROUPS = [  # heading, what it is, [(file, name)]
-    ("TommyGrand: samplet i sin helhet", "Flygelet har 16 anslagsnivåer og nå resonans i de åpne strengene. Uprightet er et Kawai med 2 nivåer.", [("TommyGrand-salamander_full", "Salamander Grand"), ("TommyGrand-upright_full", "Upright Piano")]),
+    ("TommyGrand: samplet i sin helhet", "Flygelet har 16 anslagsnivåer og nå resonans i de åpne strengene. Uprightet er et Kawai med 2 nivåer.", [("TommyGrand-salamander_full", "Salamander Grand"), ("TommyGrand-upright_full", "Upright Piano"), ("TommyGrand-cp80", "Electric Grand CP80")]),
     ("TommyGrand: lett upright", "Bare anslaget er samplet. Brukes til honky-tonk og filt.", [("TommyGrand-upright", "Upright Light")]),
     ("TommyTines: elpiano", "Fysiske modeller. Clavineten har samplet anslag.",
      [("TommyTines-mark1", "Rhodes Mark I"), ("TommyTines-mark2", "Rhodes Mark II"), ("TommyTines-mark5", "Rhodes Mark V"), ("TommyTines-mark7", "Rhodes Mark 7"),
       ("TommyTines-mark8", "Rhodes Mark 8"), ("TommyTines-sparkletop", "Rhodes Sparkle Top"), ("TommyTines-wurli", "Wurlitzer 200A"),
       ("TommyTines-pianet", "Hohner Pianet T"), ("TommyTines-clavinet", "Hohner Clavinet D6")]),
+    ("TommyTines: FM-piano", "Nye. FM-syntese som i DX7 og TX816, med egne stemmer.",
+     [("TommyTines-fm_dx", "FM Piano DX"), ("TommyTines-fm_tx", "FM Piano TX"), ("TommyTines-fm_bells", "FM Piano Bells")]),
     ("TommyTone: orgel", "Modellerte tonehjul. Et orgel har ikke anslag, så volumet er likt uansett hvor hardt du slår.",
      [("TommyTone-tonewheel", "Tonewheel Organ"), ("TommyTone-restored", "Restored Organ"), ("TommyTone-worn", "Worn Organ")]),
+    ("Leslie på orgel", "Samme frase gjennom hver modell, like sterkt. Sakte først, raskt fra 4 sekunder. TommyLeslie går tilbake til sakte etter 9 sekunder.",
+     [(f"Leslie-orgel-{i}", n) for i, n in LESLIES]),
+    ("Leslie på Rhodes", "Det samme med Rhodes Mark I.", [(f"Leslie-rhodes-{i}", n) for i, n in LESLIES]),
 ]
 
 STYLE = """
@@ -57,7 +64,7 @@ def page(folder):
         for file, name in sounds:
             buttons = "".join(
                 f'<button aria-pressed="false" aria-label="{html.escape(name)}, {text}" data-kind="{kind}" data-name="{html.escape(name)}" data-file="/{file}{kind}.wav">{text}</button>'
-                for kind, text in (("", "Akkorder"), ("-touch", "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
+                for kind, text in (("", "Spill" if file.startswith("Leslie") else "Akkorder"), ("-touch", "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
             if buttons:
                 rows.append(f'<div class="row"><b>{html.escape(name)}</b>{buttons}</div>')
         if rows:

@@ -1,6 +1,7 @@
 # common
 
-The shell that TommyTines (`elpiano/`), TommyTone (`organ/`) and TommyGrand (`piano/`) share: the panel, presets, MIDI learn,
+The shell that TommyTines (`elpiano/`), TommyTone (`organ/`) and TommyGrand (`piano/`) share (TommyLeslie, `effects/`, takes only the look and
+the build script): the panel, presets, MIDI learn,
 resampler, reverb, limiter and the MK8 effect chain. It comes from ToneWerk (`UPSTREAM.md`), GPL-3.0-or-later.
 
 An instrument adds two things:
