@@ -257,7 +257,6 @@ void PluginProcessor::sendLiveControls()
 // The parameter follows on the message thread (dispatchMidi), for the host and the editor.
 bool PluginProcessor::handleLinkedController (int cc, int value)
 {
-    bool linked = false; // one CC may move several controls
     for (auto& link : links_)
     {
         if (link->cc != cc)
@@ -268,9 +267,9 @@ bool PluginProcessor::handleLinkedController (int cc, int value)
         if (active_ != nullptr)
             active_->setControl (link->control, v);
         link->moved.store (v);
-        linked = true;
+        return true;
     }
-    return linked;
+    return false;
 }
 
 void PluginProcessor::handleMidi (const juce::MidiMessage& m)
