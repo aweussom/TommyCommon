@@ -6,7 +6,7 @@ What the Tommy plug-ins share. All are VST3 for Windows 11.
 |---|---|---|---|
 | TommyTines | `elpiano/` | electric pianos, Clavinet, FM | everything |
 | TommyTone | `organ/` | tonewheel, combo and theatre organs | everything |
-| TommyGrand | `piano/` | acoustic pianos, electric grand | everything |
+| TommyTiano | `piano/` | acoustic pianos, electric grand | everything |
 | TommyLeslie | `effects/` | rotary speaker, an effect | look, build script |
 | TommyToms | `drums/` | sampled drum kits, private | look, build script |
 
@@ -22,7 +22,7 @@ An instrument adds two things:
 ## Building
 
 Windows 11. Needed: the Visual Studio 2022 Build Tools with C++ (their CMake and Ninja are used), JUCE 9.0.5 in `../../JUCE`, and
-for TommyGrand Python with NumPy. From `instruments/`:
+for TommyTiano Python with NumPy. From `instruments/`:
 
 ```
 pwsh -File common\build.ps1 elpiano\TommyTines            # build

@@ -105,7 +105,7 @@ struct CcLink
 
 struct Product
 {
-    const char* name;  // "TommyTines": the state's tag, the preset folder, the host's name. Never rename it.
+    const char* name;  // "TommyTines": the state's tag and the preset folder. Never rename it; the host's name comes from CMake.
     const char* title; // at the top left
     const char* tagline;
     const char* footer; // under the instruments

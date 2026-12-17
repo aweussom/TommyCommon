@@ -849,7 +849,7 @@ PluginEditor::PluginEditor (PluginProcessor& p)
 
     // the name opens the about box
     about_.setColour (juce::TextButton::buttonColourId, juce::Colours::transparentBlack);
-    about_.setTooltip (String ("About ") + product().name);
+    about_.setTooltip (String ("About ") + processor_.getName()); // product().name may be an old name
     about_.setMouseCursor (juce::MouseCursor::PointingHandCursor);
     about_.onClick = [this] { showAbout(); };
     canvas_.addAndMakeVisible (about_);
