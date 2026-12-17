@@ -5,8 +5,6 @@
   which would mean writing it anew.
 - pluginval 1.0.4, level 10, seed 0x2026, passed on all four plug-ins 2026-12-17, before the banks were moved into the plug-in itself; rerun it. Its VST3 validator part was not run.
 - MIDI Program Change can be switched only in the host's parameter list, not on the panel.
-- The rotary speaker as an effect plug-in of its own (the user asked, 2026-12-17). `organ/TommyTone/engine/b_whirl` stands alone: mono
-  in, stereo out, and needs only `cfgParser.h` and `midi.h`. The shell here makes instruments only, so it needs a small processor and panel.
 
 ## TommyMaster and TommyFX (planned 2026-12-17, nothing built)
 

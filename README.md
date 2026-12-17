@@ -1,8 +1,18 @@
 # common
 
-The shell that TommyTines (`elpiano/`), TommyTone (`organ/`) and TommyGrand (`piano/`) share (TommyLeslie, `effects/`, and TommyDrum, `drums/`, take only the look and
-the build script): the panel, presets, MIDI learn,
-resampler, reverb, limiter and the MK8 effect chain. It comes from ToneWerk (`UPSTREAM.md`), GPL-3.0-or-later.
+What the Tommy plug-ins share. All are VST3 for Windows 11.
+
+| Plug-in | Folder | What | Uses from here |
+|---|---|---|---|
+| TommyTines | `elpiano/` | electric pianos, Clavinet, FM | everything |
+| TommyTone | `organ/` | tonewheel, combo and theatre organs | everything |
+| TommyGrand | `piano/` | acoustic pianos, electric grand | everything |
+| TommyLeslie | `effects/` | rotary speaker, an effect | look, build script |
+| TommyDrum | `drums/` | sampled drum kits, private | look, build script |
+
+Planned: TommyFX and TommyMaster, effects for tracks and for the main mix (`TODO.md`).
+
+The shell is the panel, presets, MIDI learn, resampler, reverb, limiter and the MK8 effect chain. It comes from ToneWerk (`UPSTREAM.md`), GPL-3.0-or-later.
 
 An instrument adds two things:
 
@@ -20,7 +30,8 @@ pwsh -File common\build.ps1 elpiano\TommyTines -Test      # build and test; no s
 pwsh -File common\build.ps1 elpiano\TommyTines -Install   # build and copy to %LOCALAPPDATA%\Programs\Common\VST3
 ```
 
-It runs at idle priority on half the cores. The plug-in is one `.vst3` folder with nothing beside it.
+It runs at idle priority on half the cores. The plug-in is one `.vst3` folder with everything inside, the C++ runtime too; copy the whole folder
+to use it on another PC.
 
 `build\Tests.exe` has more, all silent. Set `TOMMY_OUT` to a folder for the files:
 
@@ -43,5 +54,5 @@ With `--sound` first they play through Windows' default output, and MIDI keyboar
 
 ## MIDI
 
-CC11 is expression in every instrument (the swell pedal in TommyTone). A program change loads the factory preset of that number only
+In the three instruments on the shell CC11 is expression (the swell pedal in TommyTone). A program change loads the factory preset of that number only
 when the parameter **MIDI Program Change** is on; it is off from the start, and no preset changes it.
