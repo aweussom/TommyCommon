@@ -1,0 +1,189 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Michi71
+// Changed 2026-12-17 for the Tommy instruments (UPSTREAM.md)
+// PluginProcessor.h - the plug-in: an engine of the product, the MK8 effect chain, the reverb, the limiter
+//
+// Threads: the audio thread plays the active InstrumentVoice and the effect chain. A loader thread builds a new voice whenever
+// the instrument or the voicing changes (engine preparation is not real-time safe) and hands
+// it over through an atomic pointer; the audio thread adopts it at the next block and hands the old one back for deletion:
+// after an instrument switch it fades out, after a voicing change it rings out (its sounding notes keep their old voicing and
+// decay naturally while the new voice takes every new strike). Nothing is allocated or freed on the audio thread.
+//
+// MIDI that changes the plugin itself (a learned CC, a program change) is not acted on in processBlock: the audio thread leaves
+// it in atomic slots and a timer on the message thread sets the parameters or loads the preset, notifying the host.
+#pragma once
+#include <array>
+#include <bitset>
+#include <vector>
+
+#include <juce_audio_processors/juce_audio_processors.h>
+#include <juce_audio_utils/juce_audio_utils.h>
+
+#include <core/mk8_fx.h>
+
+#include "InstrumentVoice.h"
+#include "Humanize.h"
+#include "Limiter.h"
+#include "MidiLearn.h"
+#include "PresetManager.h"
+#include "Reverb.h"
+
+#include <atomic>
+#include <utility>
+
+class PluginProcessor : public juce::AudioProcessor, private juce::Thread, private juce::Timer
+{
+public:
+    PluginProcessor();
+    ~PluginProcessor() override;
+
+    void prepareToPlay (double sampleRate, int samplesPerBlock) override;
+    void releaseResources() override;
+    bool isBusesLayoutSupported (const BusesLayout& layouts) const override;
+    void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+    using AudioProcessor::processBlock;
+
+    juce::AudioProcessorEditor* createEditor() override;
+    bool hasEditor() const override { return true; }
+
+    const juce::String getName() const override { return JucePlugin_Name; }
+    bool acceptsMidi() const override { return true; }
+    bool producesMidi() const override { return false; }
+    bool isMidiEffect() const override { return false; }
+    double getTailLengthSeconds() const override { return 10.0; } // the longest reverb
+
+    // One program for the host. The factory presets as host programs gave VST3 an automatable "Program" parameter that loads a
+    // preset over every other parameter, and pluginval's state restoration failed on it; a MIDI program change loads the
+    // factory preset inside the plugin instead (dispatchMidi).
+    int getNumPrograms() override { return 1; }
+    int getCurrentProgram() override { return 0; }
+    void setCurrentProgram (int) override {}
+    const juce::String getProgramName (int) override { return tw::product().name; }
+    void changeProgramName (int, const juce::String&) override {}
+
+    void getStateInformation (juce::MemoryBlock& destData) override;
+    void setStateInformation (const void* data, int sizeInBytes) override;
+
+    juce::AudioProcessorValueTreeState& state() { return apvts_; }
+    tw::PresetManager& presets() { return presets_; }
+    tw::MidiLearn& midiLearn() { return midiLearn_; }
+    // message thread: acts on the learned CCs and the program change the audio thread received (the timer calls it)
+    void dispatchMidi();
+    juce::MidiKeyboardState& keyboardState() { return keyboardState_; }
+
+    // what the loaded instrument says about itself (engine, rate); message thread
+    juce::String instrumentStatus() const;
+    // the keys the loaded instrument plays (MIDI notes); any thread
+    std::pair<int, int> instrumentKeys() const; // as played: shifted by the transposition
+    // the output since the last call, for a meter: the peak of each channel after the soft clip (a mono output: both the
+    // same) and the lowest gain of the limiter (1: it held nothing back). One reader; message thread.
+    struct OutputLevel
+    {
+        float left = 0.0f, right = 0.0f, limiterGain = 1.0f;
+    };
+    OutputLevel takeOutputLevel();
+    // the strike variation's random sequence, for repeatable tests
+    void seedHumanize (uint64_t seed) { humanize_.seed (seed); }
+    // true when the voice built for the current parameters plays (tests; the audio thread adopts it in processBlock)
+    bool instrumentReady() const { return readyGeneration_.load() == wantedSignature(); }
+    // true when the loader has built a voice the audio thread has not adopted yet (an offline render waits for it without
+    // processing audio, which would swallow what still sounds)
+    bool instrumentBuilt() const { return pending_.load() != nullptr; }
+    // true while the voice before a voicing change still rings out (tests; set on the audio thread)
+    bool ringingOut() const { return ringingFlag_.load (std::memory_order_relaxed); }
+
+private:
+    static constexpr int kChunk = 512;      // largest render call into a voice [host frames]
+    static constexpr double kFadeMs = 30.0;   // fade-out of the old voice after a switch
+    static constexpr float kRingFloor = 1.0e-5f;  // the ringing voice counts as quiet below this peak (-100 dB)
+    static constexpr double kRingQuietS = 0.5;    // ... for this long: it has rung out
+    static constexpr double kRingMaxS = 60.0;     // the longest ring-out
+    static constexpr double kSwitchMs = 20.0; // cross-fade of the FX and reverb switches
+
+    void run() override; // the loader thread
+    void timerCallback() override { dispatchMidi(); }
+    tw::VoiceConfig wantedConfig() const;
+    int64_t wantedSignature() const;
+    void build (const tw::VoiceConfig& config);
+
+    void adoptPending();
+    void retire (std::unique_ptr<tw::InstrumentVoice>& voice);
+    void setRinging (bool ringing);
+    void handleMidi (const juce::MidiMessage& m);
+    void sendLiveControls();
+    bool handleLinkedController (int cc, int value);
+    void renderSegment (float* left, float* right, int n);
+    void updateEffects();
+
+    juce::AudioProcessorValueTreeState apvts_;
+    tw::PresetManager presets_;
+    tw::MidiLearn midiLearn_;
+    juce::MidiKeyboardState keyboardState_;
+    std::atomic<int> pendingProgram_ { -1 }; // audio -> message thread
+
+    // parameters read on the audio and loader threads
+    std::atomic<float>* instrument_ = nullptr;
+    std::atomic<float>* volume_ = nullptr;
+    std::vector<std::atomic<float>*> controls_; // the product's, in its order
+    std::atomic<float>* humanizeAmount_ = nullptr;
+    std::atomic<float>* midiPrograms_ = nullptr;
+    juce::SmoothedValue<float> expression_ { 1.0f }; // CC11, where no control of the product has it
+    std::atomic<float>* polyphony_ = nullptr;
+    std::atomic<float>* velocityCurve_ = nullptr;
+    std::atomic<float>*transpose_ = nullptr, *tune_ = nullptr;
+    struct FxParams
+    {
+        std::atomic<float>*on, *volume, *drive, *envelope, *bass, *mid, *midFreq, *treble, *panOn, *panWave, *panRate, *panDepth,
+            *compOn, *compAmount, *compMakeup, *chorusOn, *chorusRate, *chorusDepth, *phaserOn, *phaserRate, *phaserDepth,
+            *delayOn, *delayTime, *delayFeedback, *delayMix, *delayPingPong;
+    } fxp_ {};
+    struct ReverbParams
+    {
+        std::atomic<float>*on, *mix, *size, *decay, *damping, *predelay, *width;
+    } rvp_ {};
+
+    // loader <-> audio thread
+    std::atomic<tw::InstrumentVoice*> pending_ { nullptr };
+    std::atomic<tw::InstrumentVoice*> retired_ { nullptr };
+    std::atomic<double> hostRate_ { 48000.0 };
+    std::atomic<bool> rebuild_ { false };
+    std::atomic<int64_t> readyGeneration_ { -1 };
+    std::atomic<float> meterLeft_ { 0.0f }, meterRight_ { 0.0f }, meterLimiter_ { 1.0f }; // audio -> message thread
+
+    // loader thread only (read under the lock or atomically)
+    mutable juce::CriticalSection statusLock_;
+    juce::String status_;
+    std::atomic<int> keyLo_ { 21 }, keyHi_ { 108 };
+
+    // audio thread only
+    std::unique_ptr<tw::InstrumentVoice> active_, fading_;
+    float fadeGain_ = 0.0f, fadeStep_ = 0.0f;
+    // the voice before a voicing change rings out in fading_ at full gain until its notes have decayed, then fades
+    bool ringing_ = false;
+    std::atomic<bool> ringingFlag_ { false };
+    // keys are counted as channel * 128 + note: an organ's manuals play the same note side by side
+    static constexpr size_t kKeys = 16 * 128;
+    std::array<int8_t, kKeys> keyMap_ {}; // the note a MIDI key struck (its note-off follows a changed transposition); -1: none
+    std::bitset<kKeys> held_;     // the instrument's keys down now
+    std::bitset<kKeys> ringKeys_; // keys struck on the ringing voice and still down: their note-off belongs to it
+    std::vector<float> liveSent_; // the live controls' values the playing voice last got
+    struct Link // a CC that moves a live control (Product::ccLinks)
+    {
+        int cc = 0, control = 0;
+        float low = 0.0f, high = 1.0f;
+        std::atomic<float> moved { kUnmoved }; // audio -> message thread: the control's new value
+        static constexpr float kUnmoved = -1.0e9f;
+    };
+    std::vector<std::unique_ptr<Link>> links_;
+    int64_t ringFrames_ = 0, ringQuiet_ = 0, ringQuietFrames_ = 24000, ringMaxFrames_ = 2880000;
+    int sustain_ = 0;
+    pmp::Mk8Effects fx_;
+    tw::Reverb reverb_;
+    tw::Limiter limiter_;
+    tw::Humanize humanize_ { uint64_t (juce::Time::getHighResolutionTicks()) };
+    float fxGain_ = 0.0f, reverbGain_ = 0.0f, switchStep_ = 0.001f; // cross-fades of the stage switches
+    juce::SmoothedValue<float> gain_ { 1.0f };
+    juce::AudioBuffer<float> scratch_; // fading voice (0, 1), right channel of a mono output (2), a stage fading in or out (3, 4)
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (PluginProcessor)
+};

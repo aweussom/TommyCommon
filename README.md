@@ -1,0 +1,39 @@
+# common
+
+The shell that TommyTines (`elpiano/`), TommyTone (`organ/`) and TommyGrand (`piano/`) share: the panel, presets, MIDI learn,
+resampler, reverb, limiter and the MK8 effect chain. It comes from ToneWerk (`UPSTREAM.md`), GPL-3.0-or-later.
+
+An instrument adds two things:
+
+- **a product table**, `product/Product.cpp`, which fills in `source/Product.h`: names, instruments, controls, modules, presets;
+- **an engine** behind `api/sound_engine.h`.
+
+## Building
+
+Windows 11. Needed: the Visual Studio 2022 Build Tools with C++ (their CMake and Ninja are used), JUCE 9.0.5 in `../../JUCE`, and
+for TommyGrand Python with NumPy. From `instruments/`:
+
+```
+pwsh -File common\build.ps1 elpiano\TommyTines            # build
+pwsh -File common\build.ps1 elpiano\TommyTines -Test      # build and test; no sound card or MIDI port is opened
+pwsh -File common\build.ps1 elpiano\TommyTines -Install   # build and copy to %LOCALAPPDATA%\Programs\Common\VST3
+```
+
+It runs at idle priority on half the cores. The plug-in is one `.vst3` folder with nothing beside it.
+
+`build\Tests.exe` has more, all silent. Set `TOMMY_OUT` to a folder for the files:
+
+| Tag | What |
+|---|---|
+| `[.snapshot]` | pictures of the panel |
+| `[.render]` | a WAV of every instrument |
+| `[.cpu]` | load per instrument |
+| `[.levels]` | levels (organ) |
+
+To listen from another machine: `python common/tools/listen.py <folder> <address> 9093` serves what `[.render]` wrote as a web page.
+Give it the Tailscale address, not 0.0.0.0.
+
+## MIDI
+
+CC11 is expression in every instrument (the swell pedal in TommyTone). A program change loads the factory preset of that number only
+when the parameter **MIDI Program Change** is on; it is off from the start, and no preset changes it.
