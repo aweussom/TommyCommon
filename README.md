@@ -37,6 +37,7 @@ Give it the Tailscale address, not 0.0.0.0.
 
 To see the panels of installed plug-ins without a host, a sound card or MIDI: build `common\tools\viewer` with `build.ps1`, then run
 `common\tools\viewer\build\viewer_artefacts\Release\viewer.exe <plugin.vst3> ...`.
+With `--sound` first they play through Windows' default output, and MIDI keyboards play the window in front.
 
 ## MIDI
 
