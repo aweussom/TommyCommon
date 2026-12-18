@@ -42,7 +42,7 @@ jobs:
               $sparse = if ($only) { @('--filter=blob:none', '--sparse') } else { @() }
               git clone --depth 1 @branch @sparse "https://github.com/$repo.git" $path
               if ($LASTEXITCODE) { throw "could not fetch $repo" }
-              if ($only) { git -C $path sparse-checkout set @only; if ($LASTEXITCODE) { throw "could not fetch $repo's folders" } }
+              if ($only) { git -C $path sparse-checkout set --cone @($only); if ($LASTEXITCODE) { throw "could not fetch $repo's folders" } }
               "{0}: {1} files" -f $path, (Get-ChildItem -Recurse -File -LiteralPath $path | Where-Object FullName -notmatch '\\.git\\').Count
               Get-ChildItem -LiteralPath $path | Select-Object -First 8 | ForEach-Object { "  $($_.Name)" }
           }
