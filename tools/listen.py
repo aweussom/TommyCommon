@@ -23,6 +23,8 @@ SONG_VERBS = [VERBS[0], ("now", "Hallen som brukes i dag"), *VERBS[1:]]
 CHAINS = [("dry", "Uten master"), ("air", "Air4"), ("nc3", "Air4 + NC-17, LOUDER 3 dB"), ("nc6", "Air4 + NC-17, LOUDER 6 dB"), ("glue", "Limkompressor (ButterComp2) + Air4"),
           ("gluenc3", "Limkompressor + Air4 + NC-17, 3 dB"), ("tape", "Tape (ToTape9) + Air4"), ("tapenc3", "Tape + Air4 + NC-17, 3 dB")]
 GROUPS = [  # heading, what it is, [(file, name)]
+    ("NY: Hele bandet i TommyRompler, med GM-fyll", "Main A fra to Genos-styles i JJazzLab, alle stemmene: trommene er dine REVO-kit, resten er Discord GM-banken (fri, CC0/CC BY) valgt etter hva Genos-stemmen er (bass, gitar, kor ...). Midlertidig fyll til stemmene er samplet; uten romklang.",
+     [(f"TommyRompler-gm-{st}", st) for st in ("CountryFolkBallad", "Live8Beat")]),
     ("NY: Genos-trommer i TommyRompler", "To Genos-styles fra JJazzLab (Main D og Fill In AA, fire takter), spilt av TommyRompler med Yamaha-adressene og trommeoppsettets nivåer: dine REVO-kit (PopDrumKit og PopPercKit). Bare trommene ennå; de andre stemmene venter på en GM-lydbank.",
      [(f"TommyRompler-{st}-{p}", f"{st}, {n}") for st in ("CountryFolkBallad", "Live8Beat") for p, n in (("main-last", "Main D"), ("fill", "Fill In AA"))]),
     ("NY: Upright-piano i vår egen sampler", "Samme MIDI gjennom tre frie samplesett, i vår nye sampler, like sterke, uten romklang. «Spill»: akkorder med pedal og en melodi. «Anslag»: en skala som slås hardere og hardere. Kawai er det TommyPiano bruker i dag.",
