@@ -25,3 +25,13 @@
 - The user picks by ear from the listening page (the groups marked NY). Prototype and render scripts: `build/fx-proto/` (not tracked).
 - Verbity2 is too large for the stack: create the Airwindows classes on the heap.
 - kPlate140 and kPlate240 ring 2.3 to 2.5 s at their shortest setting: too long if a style wants a short plate.
+
+## TommySampler: our own sampler for the JJazzLab fork, instead of FluidSynth (planned 2026-12-18)
+
+- The user: replace FluidSynth with our own sampler and better banks, "good enough for a dance at the local hall", no perfection sought.
+  a strict SFZ subset, one instrument, no filters, envelopes or CC modulation, and belongs to their project; it stays there. No double work.
+- sfizz reads SFZ only, not SF2 (checked in its source). An SF2 bank must be converted (Polyphone can) or come as SFZ.
+- Replacing FluidSynth means 16 channels, program and bank changes, CC7/10/11/64/91/93 per channel, GM/GS reset, and a map from programs to
+  SFZ instruments. sfizz does none of that by itself: TommySampler's own work.
+- Banks: VSCO 2 CE (CC0, SFZ included; `../../ext/vsco2ce`) for orchestra and upright; GeneralUser GS (permissive) or FluidR3_GM (MIT) for the
+  rest of GM. Musyng Kite: no (licence unclear, built from other people's samples).
