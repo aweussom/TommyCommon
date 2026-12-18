@@ -28,9 +28,7 @@
 
 ## TommyRompler: our own sample player for the JJazzLab fork, instead of FluidSynth (2026-12-18)
 
-- Its own repo, `../sampler/TommyRompler` (named by the user: a rompler plays sample sets, it records nothing; the sampling robot is
-- One instance per JJazzLab track (the user): it gets that channel's events with the channel kept, plus GM System On and the drum-setup
-  SysEx. No CC91/93 sends: TommyFX is the only effect.
-- Banks: VSCO 2 CE (CC0) for orchestra and the two uprights; GeneralUser GS (permissive) or FluidR3_GM (MIT) for the rest of GM; the user's
-  REVO kits (TommyDrums) for drums. Musyng Kite: no (licence unclear).
-- Later, the user's idea: the Tommy instruments inside it, so a Genos style "just works" (voice map, ranges, doubling).
+- Its own repository, `../sampler/TommyRompler`, private for now; its open work is in its own `TODO.md`.
+- One copy per JJazzLab track: it gets that channel's events, GM System On and the drum-setup SysEx. No CC91/93 sends: TommyFX is
+  the only effect.
+- The Tommy instruments stay plug-ins of their own; the rompler comes in addition (the user, 2026-12-18).
