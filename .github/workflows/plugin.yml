@@ -11,7 +11,7 @@ on:
       checkouts:
         type: string
         default: ""
-        description: "More repositories it builds from, one a line: <folder beside JUCE> <owner/repo> [ref], e.g. instruments/effects/TommyLeslie aweussom/TommyLeslie"
+        description: "More repositories it builds from, one a line: <folder beside JUCE> <owner/repo> [ref, - for the default] [only these folders...]"
       python:
         type: boolean
         default: false
@@ -37,10 +37,12 @@ jobs:
         env: { CHECKOUTS: "${{ inputs.checkouts }}" }
         run: |
           foreach ($line in $env:CHECKOUTS -split "`n" | Where-Object { $_.Trim() }) {
-              $path, $repo, $ref = $line.Trim() -split '\s+'
-              $branch = if ($ref) { @('--branch', $ref) } else { @() }
-              git clone --depth 1 @branch "https://github.com/$repo.git" $path
+              $path, $repo, $ref, $only = $line.Trim() -split '\s+'
+              $branch = if ($ref -and $ref -ne '-') { @('--branch', $ref) } else { @() }
+              $sparse = if ($only) { @('--filter=blob:none', '--sparse') } else { @() }
+              git clone --depth 1 @branch @sparse "https://github.com/$repo.git" $path
               if ($LASTEXITCODE) { throw "could not fetch $repo" }
+              if ($only) { git -C $path sparse-checkout set @only; if ($LASTEXITCODE) { throw "could not fetch $repo's folders" } }
           }
       - name: Python, NumPy, ffmpeg
         if: inputs.python
