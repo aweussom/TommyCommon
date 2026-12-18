@@ -30,3 +30,7 @@ every instrument of the finished plug-in, and `build.ps1 -Test` runs it.
   (`lzma2/ultra64` runs the 32-bit compiler out of memory; `lzma2/max` with `LZMAUseSeparateProcess=yes` works.)
 - **FLAC packs: not now.** FLAC would make the packs ~20-50 % of their size on disk too, but the plug-in would decode at every load; the
   download is already under the limit.
+  **Update 2026-12-18:** measured on the whole packs, FLAC (level 8) is far better than LZMA: salamander 1240 -> 270 MB, upright 265 -> 63,
+  upright2 243 -> 63, cp80 243 -> 39 (2.0 GB -> 435 MB; LZMA's installer was 877 MB), bit-identical, all four decoded in ~2 s. Still not
+  in the plug-in: it memory-maps the raw packs, so every copy in a song shares one set of pages and nothing is read until played;
+  decoding would give each copy 1.3 GB of its own RAM. FLAC belongs in the download, decoded once at install.
