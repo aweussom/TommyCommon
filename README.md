@@ -1,5 +1,11 @@
 # Tommy instruments: the common part
 
+**[Download all the Tommy instruments for Windows (TommyInstruments-Setup.exe, 2 MB)](https://github.com/aweussom/TommyCommon/releases/latest/download/TommyInstruments-Setup.exe)**: tick the ones you
+want; it fetches each from its own repository and installs it. Windows 10 or 11, 64-bit; it installs the VST3 plug-in where every host looks for it. Windows may say the installer is from an
+unknown publisher (it is not code-signed): click *More info*, then *Run anyway*. Uninstall it under *Settings > Apps*.
+
+The installers are made by `installer/make.ps1` (Inno Setup 6): `pwsh -File common\installer\make.ps1 piano\TommyPiano 0.1.0`, or `all`.
+
 A set of VST3 instruments and effects for Windows 11, forks of the best open instruments with one panel for all, and this repository is
 what they share: the panel and its parameters, the build script, the tests' viewer. Each plug-in is a repository of its own, in a folder
 beside this one; none builds without it.
