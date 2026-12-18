@@ -23,6 +23,8 @@ SONG_VERBS = [VERBS[0], ("now", "Hallen som brukes i dag"), *VERBS[1:]]
 CHAINS = [("dry", "Uten master"), ("air", "Air4"), ("nc3", "Air4 + NC-17, LOUDER 3 dB"), ("nc6", "Air4 + NC-17, LOUDER 6 dB"), ("glue", "Limkompressor (ButterComp2) + Air4"),
           ("gluenc3", "Limkompressor + Air4 + NC-17, 3 dB"), ("tape", "Tape (ToTape9) + Air4"), ("tapenc3", "Tape + Air4 + NC-17, 3 dB")]
 GROUPS = [  # heading, what it is, [(file, name)]
+    ("NY: Genos-trommer i TommyRompler", "To Genos-styles fra JJazzLab (Main D og Fill In AA, fire takter), spilt av TommyRompler med Yamaha-adressene og trommeoppsettets nivåer: dine REVO-kit (PopDrumKit og PopPercKit). Bare trommene ennå; de andre stemmene venter på en GM-lydbank.",
+     [(f"TommyRompler-{st}-{p}", f"{st}, {n}") for st in ("CountryFolkBallad", "Live8Beat") for p, n in (("main-last", "Main D"), ("fill", "Fill In AA"))]),
     ("NY: Upright-piano i vår egen sampler", "Samme MIDI gjennom tre frie samplesett, i vår nye sampler, like sterke, uten romklang. «Spill»: akkorder med pedal og en melodi. «Anslag»: en skala som slås hardere og hardere. Kawai er det TommyPiano bruker i dag.",
      [(f"TommyRompler-upright-{i}", n) for i, n in (("kw", "Kawai (FreePats), 2 lag"), ("vsco1", "VSCO Upright Nr. 1, 3 lag, 2 veksler"), ("vscoplayer", "VSCO Upright Piano, 3 lag"))]),
     ("I NATT: TommyFX, modulasjon på Rhodes", "Den ferdige pluginen, ikke prototypen. Alle like sterke. Ekkoet er 1/8 punktert ved 120 bpm, ping-pong.",
