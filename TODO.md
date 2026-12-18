@@ -3,7 +3,7 @@
 - An installer for all three, one file, no questions. Until then: copy the `.vst3` folders, or `build.ps1 -Install`.
 - The licence of this shell. It is GPL-3.0-or-later because it is ToneWerk's code; the notes recommended MIT for a shared part,
   which would mean writing it anew.
-- pluginval 1.0.4, level 10, seed 0x2026: passed on all five (TommyTines, TommyTone, TommyTiano, TommyLeslie, TommyToms), 2026-12-18, with
+- pluginval 1.0.4, level 10, seed 0x2026: passed on all five (TommyEPiano, TommyOrgan, TommyPiano, TommyLeslie, TommyDrums), 2026-12-18, with
   the banks and kits inside. Its VST3 validator part was not run. Run it again before a release.
 - MIDI Program Change can be switched only in the host's parameter list, not on the panel.
 

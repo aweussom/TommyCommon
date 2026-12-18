@@ -2,9 +2,9 @@
 <#
 Builds one of the instruments: VST3, Windows 11, MSVC from the Visual Studio 2022 Build Tools.
 
-  pwsh -File common\build.ps1 elpiano\TommyTines            build
-  pwsh -File common\build.ps1 elpiano\TommyTines -Test      build, run the tests, play every instrument of the finished plug-in (no sound card, no MIDI port is opened)
-  pwsh -File common\build.ps1 elpiano\TommyTines -Install   build and copy the plug-in to the user's VST3 folder
+  pwsh -File common\build.ps1 elpiano\TommyEPiano            build
+  pwsh -File common\build.ps1 elpiano\TommyEPiano -Test      build, run the tests, play every instrument of the finished plug-in (no sound card, no MIDI port is opened)
+  pwsh -File common\build.ps1 elpiano\TommyEPiano -Install   build and copy the plug-in to the user's VST3 folder
 
 Runs at idle priority, so a recording on the same machine is left in peace.
 #>

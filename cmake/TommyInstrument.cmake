@@ -2,7 +2,7 @@
 # TommyInstrument.cmake - builds an instrument from the shared shell. Windows 11, VST3, MSVC. Nothing else.
 #
 #   include(../../common/cmake/TommyInstrument.cmake)
-#   tommy_instrument(TommyTines CODE TmTn ENGINE <library target> SOURCES product/Product.cpp)
+#   tommy_instrument(TommyEPiano CODE TmTn ENGINE <library target> SOURCES product/Product.cpp)
 if(NOT MSVC)
   message(FATAL_ERROR "Build with MSVC: common/build.ps1 <instrument folder>")
 endif()

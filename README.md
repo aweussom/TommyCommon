@@ -4,12 +4,17 @@ What the Tommy plug-ins share. All are VST3 for Windows 11.
 
 | Plug-in | Folder | What | Uses from here |
 |---|---|---|---|
-| TommyTines | `elpiano/` | electric pianos, Clavinet, FM | everything |
-| TommyTone | `organ/` | tonewheel, combo and theatre organs | everything |
-| TommyTiano | `piano/` | acoustic pianos, electric grand | everything |
+| TommyEPiano | `elpiano/` | electric pianos, Clavinet, FM | everything |
+| TommyOrgan | `organ/` | tonewheel, combo and theatre organs | everything |
+| TommyPiano | `piano/` | acoustic pianos, electric grand | everything |
 | TommyLeslie | `effects/` | rotary speaker, an effect | look, build script |
-| TommyToms | `drums/` | sampled drum kits, private | look, build script |
+| TommyDrums | `drums/` | sampled drum kits, private | look, build script |
 | TommyFX | `effects/` | equalizer, compressor, modulation, delay, reverb for one track | look, build script |
+
+Renamed on 2026-12-18: TommyTines is TommyEPiano, TommyTone TommyOrgan, TommyTiano (first TommyGrand) TommyPiano, TommyToms (first
+TommyDrum) TommyDrums. Only the names a person sees changed: the plug-in codes, and with them the ids a host saves, are the same, and so
+are the tags inside a saved state and the preset folders (`Product::name`, and `TommyDrum` in TommyDrums). A project saved with an old name
+opens with the new one in a host that finds plug-ins by their id; a host that names the file (`TommyTiano.vst3`) must be told the new one.
 
 Planned: TommyMaster, effects for the main mix (`TODO.md`).
 
@@ -23,12 +28,12 @@ An instrument adds two things:
 ## Building
 
 Windows 11. Needed: the Visual Studio 2022 Build Tools with C++ (their CMake and Ninja are used), JUCE 9.0.5 in `../../JUCE`, and
-for TommyTiano Python with NumPy. From `instruments/`:
+for TommyPiano Python with NumPy. From `instruments/`:
 
 ```
-pwsh -File common\build.ps1 elpiano\TommyTines            # build
-pwsh -File common\build.ps1 elpiano\TommyTines -Test      # build and test; no sound card or MIDI port is opened
-pwsh -File common\build.ps1 elpiano\TommyTines -Install   # build and copy to %LOCALAPPDATA%\Programs\Common\VST3
+pwsh -File common\build.ps1 elpiano\TommyEPiano            # build
+pwsh -File common\build.ps1 elpiano\TommyEPiano -Test      # build and test; no sound card or MIDI port is opened
+pwsh -File common\build.ps1 elpiano\TommyEPiano -Install   # build and copy to %LOCALAPPDATA%\Programs\Common\VST3
 ```
 
 It runs at idle priority on half the cores. The plug-in is one `.vst3` folder with everything inside, the C++ runtime too; copy the whole folder
@@ -55,5 +60,5 @@ With `--sound` first they play through Windows' default output, and MIDI keyboar
 
 ## MIDI
 
-In the three instruments on the shell CC11 is expression (the swell pedal in TommyTone). A program change loads the factory preset of that number only
+In the three instruments on the shell CC11 is expression (the swell pedal in TommyOrgan). A program change loads the factory preset of that number only
 when the parameter **MIDI Program Change** is on; it is off from the start, and no preset changes it.

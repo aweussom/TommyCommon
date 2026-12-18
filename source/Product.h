@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Product.h - what makes one instrument differ from another: names, instruments, controls, effect modules, presets.
 //
-// The shell (everything else in this folder) is the same for TommyTines, TommyTone and TommyGrand. Each of them defines
+// The shell (everything else in this folder) is the same for TommyEPiano, TommyOrgan and TommyGrand. Each of them defines
 // tw::product() in its own product/Product.cpp, and an engine behind tw::engines::SoundEngine. Nothing in the shell may
 // name a product.
 #pragma once

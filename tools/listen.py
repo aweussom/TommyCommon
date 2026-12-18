@@ -15,7 +15,7 @@ from urllib.parse import unquote
 for s in (sys.stdout, sys.stderr):
     s.reconfigure(encoding="utf-8", errors="replace")
 
-LESLIES = [("dry", "Uten Leslie"), ("plugin", "TommyLeslie: LazyWheel"), ("plugin1", "TommyLeslie: setBfree"), ("plugin2", "TommyLeslie: Calf"), ("ours", "Rotoren i TommyTone"), ("lazy", "LazyWheel, bare rotor"), ("lazyamp", "LazyWheel med forsterker"),
+LESLIES = [("dry", "Uten Leslie"), ("plugin", "TommyLeslie: LazyWheel"), ("plugin1", "TommyLeslie: setBfree"), ("plugin2", "TommyLeslie: Calf"), ("ours", "Rotoren i TommyOrgan"), ("lazy", "LazyWheel, bare rotor"), ("lazyamp", "LazyWheel med forsterker"),
            ("calf", "Calf (etterbygd)"), ("sim", "LeslieSim (etterbygd)")]
 VERBS = [("dry", "Tørt"), ("kCathedral5", "Hall: kCathedral5"), ("kGuitarHall2", "Hall: kGuitarHall2"), ("Verbity2", "Hall: Verbity2"), ("kPlate140", "Plate: kPlate140"),
          ("kPlate240", "Plate: kPlate240"), ("kPlateA", "Plate: kPlateA"), ("kWoodRoom", "Rom: kWoodRoom")]
@@ -23,7 +23,7 @@ SONG_VERBS = [VERBS[0], ("now", "Hallen som brukes i dag"), *VERBS[1:]]
 CHAINS = [("dry", "Uten master"), ("air", "Air4"), ("nc3", "Air4 + NC-17, LOUDER 3 dB"), ("nc6", "Air4 + NC-17, LOUDER 6 dB"), ("glue", "Limkompressor (ButterComp2) + Air4"),
           ("gluenc3", "Limkompressor + Air4 + NC-17, 3 dB"), ("tape", "Tape (ToTape9) + Air4"), ("tapenc3", "Tape + Air4 + NC-17, 3 dB")]
 GROUPS = [  # heading, what it is, [(file, name)]
-    ("NY: Upright-piano i vår egen sampler", "Samme MIDI gjennom tre frie samplesett, i vår nye sampler, like sterke, uten romklang. «Spill»: akkorder med pedal og en melodi. «Anslag»: en skala som slås hardere og hardere. Kawai er det TommyTiano bruker i dag.",
+    ("NY: Upright-piano i vår egen sampler", "Samme MIDI gjennom tre frie samplesett, i vår nye sampler, like sterke, uten romklang. «Spill»: akkorder med pedal og en melodi. «Anslag»: en skala som slås hardere og hardere. Kawai er det TommyPiano bruker i dag.",
      [(f"TommySampler-upright-{i}", n) for i, n in (("kw", "Kawai (FreePats), 2 lag"), ("vsco1", "VSCO Upright Nr. 1, 3 lag, 2 veksler"), ("vscoplayer", "VSCO Upright Piano, 3 lag"))]),
     ("I NATT: TommyFX, modulasjon på Rhodes", "Den ferdige pluginen, ikke prototypen. Alle like sterke. Ekkoet er 1/8 punktert ved 120 bpm, ping-pong.",
      [(f"TommyFX-mod-rhodes-{i}", n) for i, n in (("dry", "Tørr"), ("chorus", "Chorus"), ("flanger", "Flanger"), ("phaser", "Phaser"), ("tremolo", "Tremolo"), ("autopan", "Auto-pan"), ("delay", "Delay"))]),
@@ -35,8 +35,8 @@ GROUPS = [  # heading, what it is, [(file, name)]
      [(f"TommyFX-drums-{i}", n) for i, n in (("dry", "Tørr"), ("hall-lowcut200", "Cathedral, lavkutt 200 Hz"), ("hall-lowcut20", "Cathedral, lavkutt 20 Hz"), ("comp", "Kompressor 60 %"), ("eq-presence", "EQ: +4 dB ved 3,5 kHz"))]),
     ("NY: Trommer fra ekte stiler", "«Keyboardet» er et opptak av den ekte varen, med sin egen romklang. «Feil sett» er Revo-utgaven på StandardKit: da blir hi-hat til surdo og scratch.",
      [(f"Drumstil-{g}-{i}", f"{name}: {n}") for g, name in (("gitar", "90sGuitarPop"), ("shuffle", "LovelyShuffle"), ("piano", "ChartPianoShuffle"))
-      for i, n in (("genos", "keyboardet selv"), ("revo", "TommyToms, PopDrumKit"), ("std", "gammel utgave, StandardKit"), ("feil", "feil sett"))]),
-    ("TommyToms: testgroove", "Et enkelt mønster skrevet for testen, ikke fra en stil.", [("TommyToms-127-8-73", "PopDrumKit"), ("TommyToms-127-0-0", "StandardKit")]),
+      for i, n in (("genos", "keyboardet selv"), ("revo", "TommyDrums, PopDrumKit"), ("std", "gammel utgave, StandardKit"), ("feil", "feil sett"))]),
+    ("TommyDrums: testgroove", "Et enkelt mønster skrevet for testen, ikke fra en stil.", [("TommyDrums-127-8-73", "PopDrumKit"), ("TommyDrums-127-0-0", "StandardKit")]),
     ("NY: Master, rockelåt", "Alle er like sterke her, så du hører klangen og ikke volumet. Hør etter stortromma og bassen.", [(f"FX-master-bv-{i}", n) for i, n in CHAINS]),
     ("NY: Master, akustisk låt", "Det samme på en låt med piano og akustiske gitarer.", [(f"FX-master-ww-{i}", n) for i, n in CHAINS]),
     ("NY: Klang i rockelåten", "Trommer og bass er uten. Klangen er løftet til 15 dB under resten, mye mer enn i den ferdige miksen, for at forskjellene skal høres.", [(f"FX-klang-bv-{i}", n) for i, n in SONG_VERBS]),
@@ -47,21 +47,21 @@ GROUPS = [  # heading, what it is, [(file, name)]
      [(f"FX-mod-rhodes-{i}", n) for i, n in (("dry", "Tørt"), ("chorus", "Chorus, vår"), ("chorus-sc", "Chorus, StereoChorus"), ("chorus-ce", "Chorus, ChorusEnsemble"), ("flanger", "Flanger, vår"),
                                             ("phaser", "Phaser, vår"), ("tremolo", "Tremolo, vår"), ("tremolo-aw", "Tremolo, Airwindows"), ("autopan", "Autopan, vår"), ("delay", "Delay i takt, vår"))]),
     ("NY: Wah og phaser på Clavinet", "Wah-en åpner seg etter hvor hardt du slår.", [(f"FX-mod-clav-{i}", n) for i, n in (("dry", "Tørt"), ("wah", "Wah, vår"), ("phaser", "Phaser, vår"))]),
-    ("TommyTiano: samplet i sin helhet", "Flygelet har 16 anslagsnivåer og nå resonans i de åpne strengene. Uprightet er et Kawai med 2 nivåer.", [("TommyGrand-salamander_full", "Salamander Grand"), ("TommyGrand-upright_full", "Upright Piano"), ("TommyGrand-cp80", "Electric Grand CP80")]),
-    ("TommyTiano: lett upright", "Bare anslaget er samplet. Brukes til honky-tonk og filt.", [("TommyGrand-upright", "Upright Light")]),
-    ("TommyTines: elpiano", "Fysiske modeller. Clavineten har samplet anslag.",
-     [("TommyTines-mark1", "Rhodes Mark I"), ("TommyTines-mark2", "Rhodes Mark II"), ("TommyTines-mark5", "Rhodes Mark V"), ("TommyTines-mark7", "Rhodes Mark 7"),
-      ("TommyTines-mark8", "Rhodes Mark 8"), ("TommyTines-sparkletop", "Rhodes Sparkle Top"), ("TommyTines-wurli", "Wurlitzer 200A"),
-      ("TommyTines-pianet", "Hohner Pianet T"), ("TommyTines-clavinet", "Hohner Clavinet D6")]),
-    ("TommyTines: FM-piano", "Nye. FM-syntese som i DX7 og TX816, med egne stemmer.",
-     [("TommyTines-fm_dx", "FM Piano DX"), ("TommyTines-fm_tx", "FM Piano TX"), ("TommyTines-fm_bells", "FM Piano Bells")]),
-    ("TommyTone: orgel", "Modellerte tonehjul. Et orgel har ikke anslag, så volumet er likt uansett hvor hardt du slår.",
-     [("TommyTone-tonewheel", "Tonewheel Organ"), ("TommyTone-restored", "Restored Organ"), ("TommyTone-worn", "Worn Organ")]),
-    ("TommyTone: combo- og teaterorgel", "Nye. Registreringene er våre egne, med effektene på.",
-     [(f"TommyTone-preset{i}", n) for i, n in ((16, "Combo Vox"), (17, "Combo Vox Vibrato"), (18, "Combo Farfisa"), (19, "Organ A Go Go"), (20, "Theatre Tibia"), (21, "Theatre Full"), (22, "Theatre Soft"))]),
-    ("TommyTone: før og nå", "Før: setBfrees rotor. Nå: Leslie-modell og kabinettforsterker i hvert preset (LazyWheel, unntatt teaterorgelet).",
-     [(f"TommyTone-{w}preset{i}", f"{n}, {'før' if w else 'nå'}") for i, n in ((0, "Ballad"), (1, "Jazz Trio"), (3, "Gospel Shout"), (5, "Rock"), (9, "Soul"), (12, "All Bars Out")) for w in ("old-", "")]),
-    ("TommyTines: Rhodes og FM i lag", "Nytt, tenkt for GalaxyEP.", [("TommyTines-preset41", "Galaxy EP"), ("TommyTines-rhodes_fm", "Uten effekter")]),
+    ("TommyPiano: samplet i sin helhet", "Flygelet har 16 anslagsnivåer og nå resonans i de åpne strengene. Uprightet er et Kawai med 2 nivåer.", [("TommyGrand-salamander_full", "Salamander Grand"), ("TommyGrand-upright_full", "Upright Piano"), ("TommyGrand-cp80", "Electric Grand CP80")]),
+    ("TommyPiano: lett upright", "Bare anslaget er samplet. Brukes til honky-tonk og filt.", [("TommyGrand-upright", "Upright Light")]),
+    ("TommyEPiano: elpiano", "Fysiske modeller. Clavineten har samplet anslag.",
+     [("TommyEPiano-mark1", "Rhodes Mark I"), ("TommyEPiano-mark2", "Rhodes Mark II"), ("TommyEPiano-mark5", "Rhodes Mark V"), ("TommyEPiano-mark7", "Rhodes Mark 7"),
+      ("TommyEPiano-mark8", "Rhodes Mark 8"), ("TommyEPiano-sparkletop", "Rhodes Sparkle Top"), ("TommyEPiano-wurli", "Wurlitzer 200A"),
+      ("TommyEPiano-pianet", "Hohner Pianet T"), ("TommyEPiano-clavinet", "Hohner Clavinet D6")]),
+    ("TommyEPiano: FM-piano", "Nye. FM-syntese som i DX7 og TX816, med egne stemmer.",
+     [("TommyEPiano-fm_dx", "FM Piano DX"), ("TommyEPiano-fm_tx", "FM Piano TX"), ("TommyEPiano-fm_bells", "FM Piano Bells")]),
+    ("TommyOrgan: orgel", "Modellerte tonehjul. Et orgel har ikke anslag, så volumet er likt uansett hvor hardt du slår.",
+     [("TommyOrgan-tonewheel", "Tonewheel Organ"), ("TommyOrgan-restored", "Restored Organ"), ("TommyOrgan-worn", "Worn Organ")]),
+    ("TommyOrgan: combo- og teaterorgel", "Nye. Registreringene er våre egne, med effektene på.",
+     [(f"TommyOrgan-preset{i}", n) for i, n in ((16, "Combo Vox"), (17, "Combo Vox Vibrato"), (18, "Combo Farfisa"), (19, "Organ A Go Go"), (20, "Theatre Tibia"), (21, "Theatre Full"), (22, "Theatre Soft"))]),
+    ("TommyOrgan: før og nå", "Før: setBfrees rotor. Nå: Leslie-modell og kabinettforsterker i hvert preset (LazyWheel, unntatt teaterorgelet).",
+     [(f"TommyOrgan-{w}preset{i}", f"{n}, {'før' if w else 'nå'}") for i, n in ((0, "Ballad"), (1, "Jazz Trio"), (3, "Gospel Shout"), (5, "Rock"), (9, "Soul"), (12, "All Bars Out")) for w in ("old-", "")]),
+    ("TommyEPiano: Rhodes og FM i lag", "Nytt, tenkt for GalaxyEP.", [("TommyEPiano-preset41", "Galaxy EP"), ("TommyEPiano-rhodes_fm", "Uten effekter")]),
     ("Leslie på orgel", "Samme frase gjennom hver modell, like sterkt. Sakte først, raskt fra 4 sekunder. TommyLeslie går tilbake til sakte etter 9 sekunder.",
      [(f"Leslie-orgel-{i}", n) for i, n in LESLIES]),
     ("Leslie på Rhodes", "Det samme med Rhodes Mark I.", [(f"Leslie-rhodes-{i}", n) for i, n in LESLIES]),
@@ -98,7 +98,7 @@ def page(folder):
         for file, name in sounds:
             buttons = "".join(
                 f'<button aria-pressed="false" aria-label="{html.escape(name)}, {text}" data-kind="{kind}" data-name="{html.escape(name)}" data-file="/{file}{kind}.wav">{text}</button>'
-                for kind, text in (("", "Spill" if file.startswith(("Leslie", "FX", "TommyToms", "TommyFX", "TommySampler", "Drumstil")) else "Akkorder"), ("-touch", "Anslag" if file.startswith("TommySampler") else "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
+                for kind, text in (("", "Spill" if file.startswith(("Leslie", "FX", "TommyDrums", "TommyFX", "TommySampler", "Drumstil")) else "Akkorder"), ("-touch", "Anslag" if file.startswith("TommySampler") else "Anslag og pedal")) if (folder / f"{file}{kind}.wav").is_file())
             if buttons:
                 rows.append(f'<div class="row"><b>{html.escape(name)}</b>{buttons}</div>')
         if rows:

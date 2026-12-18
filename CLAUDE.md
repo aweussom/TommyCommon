@@ -1,6 +1,6 @@
 # common: rules for the shared shell
 
-Read `README.md` first. Directions for all the instruments are in `../elpiano/TommyTines/CLAUDE.md`.
+Read `README.md` first. Directions for all the instruments are in `../elpiano/TommyEPiano/CLAUDE.md`.
 
 - **Windows 11 and VST3 only; everything else is deleted, not switched off** (the user, 2026-12-17).
 - **The panel is plain, drawn JUCE controls. Nothing photorealistic** (the user, 2026-12-17): no pictures, no wood, no chrome.
