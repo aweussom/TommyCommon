@@ -59,8 +59,16 @@ if ($Install) {
     $folder = Join-Path $env:LOCALAPPDATA 'Programs\Common\VST3'
     $null = New-Item -ItemType Directory -Force -Path $folder
     $target = Join-Path $folder "$name.vst3"
-    if (Test-Path $target) { Remove-Item -Recurse -Force -LiteralPath $target }
+    # moved aside first: a host that has the plug-in loaded holds its DLL, and the move then fails with nothing touched (a delete
+    # took Resources away and left the DLL, 2026-12-18, and JJazzLab could not start without the parameter table)
+    $old = "$target.old"
+    if (Test-Path $old) { Remove-Item -Recurse -Force -LiteralPath $old }
+    if (Test-Path $target) {
+        try { Rename-Item -LiteralPath $target -NewName (Split-Path -Leaf $old) -ErrorAction Stop }
+        catch { throw "$name is in use (a host has it loaded): close the host and install again. Nothing was changed." }
+    }
     Copy-Item -Recurse -LiteralPath $plugin -Destination $target
+    if (Test-Path $old) { Remove-Item -Recurse -Force -LiteralPath $old }
     "Installed: $target"
 }
 "Built: $plugin"
