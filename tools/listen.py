@@ -25,7 +25,8 @@ CHAINS = [("dry", "Uten master"), ("air", "Air4"), ("nc3", "Air4 + NC-17, LOUDER
 GROUPS = [  # heading, what it is, [(file, name)]
     ("I NATT: TommyFX, modulasjon på Rhodes", "Den ferdige pluginen, ikke prototypen. Alle like sterke. Ekkoet er 1/8 punktert ved 120 bpm, ping-pong.",
      [(f"TommyFX-mod-rhodes-{i}", n) for i, n in (("dry", "Tørr"), ("chorus", "Chorus"), ("flanger", "Flanger"), ("phaser", "Phaser"), ("tremolo", "Tremolo"), ("autopan", "Auto-pan"), ("delay", "Delay"))]),
-    ("I NATT: TommyFX, Clavinet", "Wah-en åpner seg etter hvor hardt du slår.", [(f"TommyFX-mod-clav-{i}", n) for i, n in (("dry", "Tørr"), ("wah", "Wah"), ("phaser", "Phaser"))]),
+    ("TommyFX, Clavinet: wah med mer kropp", "Wah-en åpner seg etter hvor hardt du slår. A er den fra i natt. B og C: alt under 400 Hz går utenom wah-en, C slipper i tillegg mer av det under båndet gjennom. D: som C, og toppen i wah-en er halvparten så skarp (ca. +7 dB i stedet for +13). Alle like sterke.",
+     [(f"TommyFX-mod-clav-{i}", n) for i, n in (("dry", "Tørr"), ("wah", "A: wah fra i natt"), ("wah-b", "B: bunnen utenom"), ("wah-c", "C: bunnen utenom, mer under båndet"), ("wah-d", "D: som C, mykere topp (valgt)"), ("phaser", "Phaser"))]),
     ("I NATT: TommyFX, de sju klangene på flygel", "Standardinnstillinger: lengde 40 %, nivå 25 %. Klangene er jevnet ut til omtrent samme styrke.",
      [(f"TommyFX-hall-piano-{i}", n) for i, n in (("dry", "Tørr"), ("cathedral", "Cathedral"), ("guitarhall", "Guitar Hall"), ("verbity", "Verbity"), ("plate140", "Plate 140"), ("plate240", "Plate 240"), ("platea", "Plate A"), ("woodroom", "Wood Room"))]),
     ("I NATT: TommyFX på trommer", "90sGuitarPop. Hør etter basstromma: med lavkutt 200 Hz holder den seg utenfor klangen, med 20 Hz går den inn.",
