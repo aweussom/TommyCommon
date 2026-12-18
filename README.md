@@ -9,7 +9,7 @@ What the Tommy plug-ins share. All are VST3 for Windows 11.
 | TommyTiano | `piano/` | acoustic pianos, electric grand | everything |
 | TommyLeslie | `effects/` | rotary speaker, an effect | look, build script |
 | TommyToms | `drums/` | sampled drum kits, private | look, build script |
-| TommyFX | `effects/` | equalizer, compressor, modulation, delay, reverb for one track; not installed yet | look, build script |
+| TommyFX | `effects/` | equalizer, compressor, modulation, delay, reverb for one track | look, build script |
 
 Planned: TommyMaster, effects for the main mix (`TODO.md`).
 
