@@ -10,6 +10,7 @@ What the Tommy plug-ins share. All are VST3 for Windows 11.
 | TommyLeslie | `effects/` | rotary speaker, an effect | look, build script |
 | TommyDrums | `drums/` | sampled drum kits, private | look, build script |
 | TommyFX | `effects/` | equalizer, compressor, modulation, delay, reverb for one track | look, build script |
+| TommyRompler | `sampler/` | plays sample sets by bank and program, for Genos styles in JJazzLab | build script |
 
 Renamed on 2026-12-18: TommyTines is TommyEPiano, TommyTone TommyOrgan, TommyTiano (first TommyGrand) TommyPiano, TommyToms (first
 TommyDrum) TommyDrums. Only the names a person sees changed: the plug-in codes, and with them the ids a host saves, are the same, and so
