@@ -79,3 +79,15 @@ With `--sound` first they play through Windows' default output, and MIDI keyboar
 
 In the three instruments on the shell CC11 is expression (the swell pedal in TommyOrgan). A program change loads the factory preset of that number only
 when the parameter **MIDI Program Change** is on; it is off from the start, and no preset changes it.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+Releases are built on GitHub from this repository (`.github/workflows/release.yml`) and signed only from those builds.
+
+- Committers and reviewers: [aweussom](https://github.com/aweussom)
+- Approvers: [aweussom](https://github.com/aweussom)
+
+**Privacy policy:** this program will not transfer any information to other networked systems unless specifically requested by the
+user or the person installing or operating it. The installer that installs several Tommy instruments at once fetches only the
+installers of the plug-ins the user ticks, from their GitHub releases.
