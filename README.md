@@ -1,6 +1,12 @@
-# common
+# Tommy instruments: the common part
 
-What the Tommy plug-ins share. All are VST3 for Windows 11.
+A set of VST3 instruments and effects for Windows 11, forks of the best open instruments with one panel for all, and this repository is
+what they share: the panel and its parameters, the build script, the tests' viewer. Each plug-in is a repository of its own, in a folder
+beside this one; none builds without it.
+
+**What they are for.** They were made for playing along with Yamaha arranger styles (Genos, and older Tyros and PSR styles) in a fork of
+[JJazzLab](https://github.com/jjazzboss/JJazzLab): the voices those styles use most, at one level with each other, chosen by program
+change or by name, with one effect rack per track. They are ordinary VST3 plug-ins, though, and play in any host, for anything.
 
 | Plug-in | Folder | What | Uses from here |
 |---|---|---|---|
