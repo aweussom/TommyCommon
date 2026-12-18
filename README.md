@@ -6,6 +6,10 @@ unknown publisher (it is not code-signed): click *More info*, then *Run anyway*.
 
 The installers are made by `installer/make.ps1` (Inno Setup 6): `pwsh -File common\installer\make.ps1 piano\TommyPiano 0.1.0`, or `all`.
 
+**Releases are built on GitHub** (`.github/workflows/plugin.yml`, called by each plug-in's `release.yml`): push a tag `v1.2.3` to a
+plug-in's repository and GitHub builds it from the public sources (TommyPiano fetches its samples, ~20 minutes), runs the tests, makes the
+installer and publishes the release. *Actions > release > Run workflow* builds without releasing, to try.
+
 A set of VST3 instruments and effects for Windows 11, forks of the best open instruments with one panel for all, and this repository is
 what they share: the panel and its parameters, the build script, the tests' viewer. Each plug-in is a repository of its own, in a folder
 beside this one; none builds without it.
