@@ -21,3 +21,12 @@ notes give about 3 GB of memory for the largest. On Windows a resource does it a
 and the linker dropped them from the DLL. The tests passed (a program of their own, with the banks in), pluginval 1.0.4 at level 10 passed (it does not
 ask for sound), and both instruments were silent in every host. The only sign was "hybrid bank: too small" in pluginval's log. Now `viewer --check` plays
 every instrument of the finished plug-in, and `build.ps1 -Test` runs it.
+
+## Installers (2026-12-18)
+
+- **24-bit sample packs: no.** The packs store each sample normalised to full scale in 16 bits with its gain beside it, so even a
+  pianissimo layer has its quantisation noise ~96 dB under its own peak, far below the recordings' own noise. 24 bits: 50 % larger, nothing heard.
+- **The piano's installer elsewhere (Cloudflare) for GitHub's 2 GB limit: not needed.** LZMA takes TommyPiano's 2.1 GB of packs to 877 MB.
+  (`lzma2/ultra64` runs the 32-bit compiler out of memory; `lzma2/max` with `LZMAUseSeparateProcess=yes` works.)
+- **FLAC packs: not now.** FLAC would make the packs ~20-50 % of their size on disk too, but the plug-in would decode at every load; the
+  download is already under the limit.

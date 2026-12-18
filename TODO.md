@@ -32,3 +32,5 @@
 - One copy per JJazzLab track: it gets that channel's events, GM System On and the drum-setup SysEx. No CC91/93 sends: TommyFX is
   the only effect.
 - The Tommy instruments stay plug-ins of their own; the rompler comes in addition (the user, 2026-12-18).
+- Code-sign the installers and the .vst3 (Certum's open-source certificate, or Microsoft's Trusted/Artifact Signing if it takes Norway):
+  `SignTool=` in `installer/Plugin.iss` and `Instruments.iss`. Until then SmartScreen warns.
