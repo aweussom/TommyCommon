@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The release of one Tommy plug-in, built on GitHub's Windows machine: called by the plug-in's own repository (.github/workflows/release.yml).
+# It lays the folders out as on the user's machine (JUCE beside instruments\, TommyCommon as instruments\common), builds the plug-in and
+# its tests through installer\make.ps1 (which runs them) and makes the installer. A tag v1.2.3 publishes it as that release; started by
+# hand it only keeps the installer as the run's artefact, to try.
+name: plugin
+on:
+  workflow_call:
+    inputs:
+      folder: { type: string, required: true, description: "Its folder under instruments, e.g. effects/TommyFX" }
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: aweussom/TommyCommon, path: instruments/common }
+      - uses: actions/checkout@v4
+        with: { path: "instruments/${{ inputs.folder }}" }
+      - uses: actions/checkout@v4
+        with: { repository: juce-framework/JUCE, ref: "9.0.5", path: JUCE }
+      - name: Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Build, test, make the installer
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0-' + $env:GITHUB_SHA.Substring(0, 7) }
+          pwsh -NoProfile -File instruments/common/installer/make.ps1 "${{ inputs.folder }}" $version
+          if ($LASTEXITCODE) { throw 'make.ps1 failed' }
+      - name: Keep the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: instruments/common/build/installers/*.exe
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          $name = Split-Path -Leaf "${{ inputs.folder }}"
+          gh release create $env:GITHUB_REF_NAME "instruments/common/build/installers/$name-Setup.exe" -R $env:GITHUB_REPOSITORY --title "$name $($env:GITHUB_REF_NAME.TrimStart('v'))" --generate-notes
