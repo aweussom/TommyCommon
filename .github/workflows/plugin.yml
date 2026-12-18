@@ -8,6 +8,14 @@ on:
   workflow_call:
     inputs:
       folder: { type: string, required: true, description: "Its folder under instruments, e.g. effects/TommyFX" }
+      checkouts:
+        type: string
+        default: ""
+        description: "More repositories it builds from, one a line: <folder beside JUCE> <owner/repo> [ref], e.g. instruments/effects/TommyLeslie aweussom/TommyLeslie"
+      python:
+        type: boolean
+        default: false
+        description: "Python with NumPy, and ffmpeg: for plug-ins that make their sample packs while building"
 
 jobs:
   build:
@@ -24,6 +32,21 @@ jobs:
         with: { path: "instruments/${{ inputs.folder }}" }
       - uses: actions/checkout@v5
         with: { repository: juce-framework/JUCE, ref: "9.0.5", path: JUCE }
+      - name: More repositories
+        if: inputs.checkouts != ''
+        env: { CHECKOUTS: "${{ inputs.checkouts }}" }
+        run: |
+          foreach ($line in $env:CHECKOUTS -split "`n" | Where-Object { $_.Trim() }) {
+              $path, $repo, $ref = $line.Trim() -split '\s+'
+              $branch = if ($ref) { @('--branch', $ref) } else { @() }
+              git clone --depth 1 @branch "https://github.com/$repo.git" $path
+              if ($LASTEXITCODE) { throw "could not fetch $repo" }
+          }
+      - name: Python, NumPy, ffmpeg
+        if: inputs.python
+        run: |
+          python -m pip install --quiet numpy
+          choco install ffmpeg -y --no-progress
       - name: Inno Setup
         run: choco install innosetup -y --no-progress
       - name: Build, test, make the installer
