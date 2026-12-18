@@ -34,3 +34,9 @@ every instrument of the finished plug-in, and `build.ps1 -Test` runs it.
   upright2 243 -> 63, cp80 243 -> 39 (2.0 GB -> 435 MB; LZMA's installer was 877 MB), bit-identical, all four decoded in ~2 s. Still not
   in the plug-in: it memory-maps the raw packs, so every copy in a song shares one set of pages and nothing is read until played;
   decoding would give each copy 1.3 GB of its own RAM. FLAC belongs in the download, decoded once at install.
+
+## Code signing through SignPath Foundation (2026-12-18)
+
+**Verdict: no.** Their answer to the application was no free signing for these; paid, it is about 500 USD per project, and every
+instrument is its own repository and project. The installers stay unsigned (the READMEs say *More info*, *Run anyway*); a certificate
+in the user's own name (Certum's open-source one, or Microsoft's Artifact Signing) would sign all of them at once, if ever.

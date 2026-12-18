@@ -33,6 +33,5 @@
   the only effect.
 - The Tommy instruments stay plug-ins of their own; the rompler comes in addition (the user, 2026-12-18).
 - Code-sign the installers and the .vst3 (Certum's open-source certificate, or Microsoft's Trusted/Artifact Signing if it takes Norway):
-  `SignTool=` in `installer/Plugin.iss` and `Instruments.iss`. Until then SmartScreen warns.
-- Signing: apply to SignPath Foundation (the user; free for OSS), then a signing step in `plugin.yml` (the DLLs, then the installer)
-  and a "Code signing policy" in the READMEs. The players' check (`tools/viewer`) does not run on GitHub yet.
+  `SignTool=` in `installer/Plugin.iss` and `Instruments.iss`. Until then SmartScreen warns. Not now (the user, 2026-12-18): unsigned; maybe a paid certificate later.
+- The players' check (`tools/viewer`) does not run on GitHub yet.
