@@ -39,6 +39,7 @@ if (!(Test-Path "$build\build.ninja")) {
     if ($LASTEXITCODE) { throw 'Configuration failed' }
 }
 $targets = @("${name}_VST3")
+if (Select-String -Quiet -SimpleMatch "build ${name}_Standalone:" "$build\build.ninja") { $targets += "${name}_Standalone" } # a program of its own too
 if ($Test) { $targets += 'Tests' }
 cmake --build $build --parallel $Jobs --target $targets
 if ($LASTEXITCODE) { throw 'Build failed' }
