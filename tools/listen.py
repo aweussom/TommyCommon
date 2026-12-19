@@ -23,9 +23,10 @@ SONG_VERBS = [VERBS[0], ("now", "Hallen som brukes i dag"), *VERBS[1:]]
 CHAINS = [("dry", "Uten master"), ("air", "Air4"), ("nc3", "Air4 + NC-17, LOUDER 3 dB"), ("nc6", "Air4 + NC-17, LOUDER 6 dB"), ("glue", "Limkompressor (ButterComp2) + Air4"),
           ("gluenc3", "Limkompressor + Air4 + NC-17, 3 dB"), ("tape", "Tape (ToTape9) + Air4"), ("tapenc3", "Tape + Air4 + NC-17, 3 dB")]
 MASTERS = [("dry", "Uten master (slik den kom, ca. -20 LUFS)"), ("default", "TommyMaster som den starter: mål -9 LUFS"), ("t11", "TommyMaster, mål -11 LUFS"),
-           ("t14", "TommyMaster, mål -14 LUFS (strømmetjenestenes nivå)"), ("limitonly", "Bare auto-nivå og limiter, mål -9 (uten glue, tape, air, louder)")]
+           ("t14", "TommyMaster, mål -14 LUFS (strømmetjenestenes nivå)"), ("limitonly", "Bare auto-nivå og limiter, mål -9 (uten glue, tape, air, louder)"),
+           ("levelonly", "Bare auto-nivå, mål -9 (alt annet av: toppene går over 0 dB)")]
 GROUPS = [  # heading, what it is, [(file, name)]
-    ("NYEST: TommyMaster, rockelåt", "Den ferdige pluginen, med standardinnstillingene: auto-nivå, glue, tape, air, NC-17 3 dB og limiter på -1 dBTP. Her er "
+    ("NYEST: TommyMaster, rockelåt", "NY AUTO-NIVÅ (19.12, kveld): den pumper ikke lenger. Den ferdige pluginen, med standardinnstillingene: auto-nivå, glue, tape, air, NC-17 3 dB og limiter på -1 dBTP. Her er "
      "de IKKE like sterke: volumet er poenget. Hør om -9 blir for presset, og hva tape og resten gjør mot «bare limiter». Auto-nivået stanser når "
      "kjeden tar mer enn 6 dB; da blir det litt under målet.",
      [(f"FX-master-bv-dry" if i == "dry" else f"TommyMaster-bv-{i}", n) for i, n in MASTERS]),
