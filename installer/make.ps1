@@ -21,7 +21,7 @@ $plugins = [ordered]@{
     'effects\TommyLeslie' = @{ Id = 'BE26F406-803F-4F16-AAA6-0D8D3BE43189'; What = 'A rotary speaker as an effect.' }
     'effects\TommyFX'     = @{ Id = '9B2A60AF-E396-49D1-A29C-2D446A3BF09E'; What = 'Equalizer, compressor, modulation, delay and reverb for one track.' }
     'effects\TommyMaster' = @{ Id = 'BC168DD6-0EAC-4B13-B939-C5D20F814851'; What = 'The master section for the whole mix: auto level, glue, tape, air and a true-peak limiter.' }
-    'sampler\TommyRompler' = @{ Id = '8FB7C675-6904-4E73-B9A6-03746DC98F24'; What = 'Plays sample sets by bank and program: a GM/XG channel for the arranger styles JJazzLab sends.' }
+    'sampler\TommyRompler' = @{ Id = '8FB7C675-6904-4E73-B9A6-03746DC98F24'; What = 'Plays sample sets by bank and program: a GM/XG channel for the arranger styles JJazzLab sends, with a General MIDI set inside.' }
 }
 
 function Build-One([string] $f) {

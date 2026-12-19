@@ -36,13 +36,14 @@ Name: "TommyOrgan"; Description: "TommyOrgan: tonewheel and combo organs, with a
 Name: "TommyLeslie"; Description: "TommyLeslie: the rotary speaker as an effect"; Types: all
 Name: "TommyFX"; Description: "TommyFX: equalizer, compressor, modulation, delay, reverb"; Types: all
 Name: "TommyMaster"; Description: "TommyMaster: the whole mix as loud as records, never above -1 dBTP"; Types: all
+Name: "TommyRompler"; Description: "TommyRompler: a General MIDI sample player, for the arranger styles (about 450 MB)"; Types: all
 
 [Code]
 var
   Downloads: TDownloadWizardPage;
 
 const
-  Names = 'TommyPiano,TommyEPiano,TommyOrgan,TommyLeslie,TommyFX,TommyMaster';
+  Names = 'TommyPiano,TommyEPiano,TommyOrgan,TommyLeslie,TommyFX,TommyMaster,TommyRompler';
 
 function Chosen(): TArrayOfString;
 var
