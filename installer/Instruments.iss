@@ -35,13 +35,14 @@ Name: "TommyEPiano"; Description: "TommyEPiano: Rhodes, Wurlitzer, Clavinet, FM 
 Name: "TommyOrgan"; Description: "TommyOrgan: tonewheel and combo organs, with a rotary speaker"; Types: all
 Name: "TommyLeslie"; Description: "TommyLeslie: the rotary speaker as an effect"; Types: all
 Name: "TommyFX"; Description: "TommyFX: equalizer, compressor, modulation, delay, reverb"; Types: all
+Name: "TommyMaster"; Description: "TommyMaster: the whole mix as loud as records, never above -1 dBTP"; Types: all
 
 [Code]
 var
   Downloads: TDownloadWizardPage;
 
 const
-  Names = 'TommyPiano,TommyEPiano,TommyOrgan,TommyLeslie,TommyFX';
+  Names = 'TommyPiano,TommyEPiano,TommyOrgan,TommyLeslie,TommyFX,TommyMaster';
 
 function Chosen(): TArrayOfString;
 var

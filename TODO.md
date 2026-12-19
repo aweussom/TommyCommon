@@ -16,7 +16,8 @@
 - TommyFX: hall/plate, chorus, flanger, phaser, tremolo/autopan, wah, delay in tempo, compressor, presence, equalizer. Amplifiers wait for a guitar.
 - All seven reverbs of the listening page go in as a choice (the user, 2026-12-17: they differ, most are discreet, no reason to leave any out):
   kCathedral5, kGuitarHall2, Verbity2, kPlate140, kPlate240, kPlateA, kWoodRoom. The user turns length, pre-delay, tone and amount.
-- TommyMaster: equalizer, glue compressor, tape, Air4, NC-17, a clip guard last. The equalizer code is shared with TommyFX.
+- **TommyMaster built 2026-12-19** (`effects/TommyMaster`, public): auto level to -9 LUFS, equalizer, glue, tape, Air4, NC-17, a true-peak
+  limiter last; five presets. Its own TODO.md has what is open.
 - **The user's verdict 2026-12-18, by ear:** the differences are small, but tape (ToTape9) + Air4, and tape + Air4 + NC-17 at 3 dB, both have
   clearly more body and a firmer low end. Those two are the core of TommyMaster.
 - The user, 2026-12-18: TommyFX is mostly good; perhaps three plates are one too many. kPlateA is Airwindows' first generation (A to D, after
