@@ -14,7 +14,7 @@ A set of VST3 instruments and effects for Windows 11, forks of the best open ins
 what they share: the panel and its parameters, the build script, the tests' viewer. Each plug-in is a repository of its own, in a folder
 beside this one; none builds without it.
 
-**What they are for.** They were made for playing along with Yamaha arranger styles (Genos, and older Tyros and PSR styles) in a fork of
+**What they are for.** They were made for playing along with the styles of the most famous arranger keyboard (and of its older siblings) in a fork of
 [JJazzLab](https://github.com/jjazzboss/JJazzLab): the voices those styles use most, at one level with each other, chosen by program
 change or by name, with one effect rack per track. They are ordinary VST3 plug-ins, though, and play in any host, for anything.
 
@@ -27,7 +27,7 @@ change or by name, with one effect rack per track. They are ordinary VST3 plug-i
 | TommyDrums | `drums/` | sampled drum kits, private | look, build script |
 | TommyFX | `effects/` | equalizer, compressor, modulation, delay, reverb for one track | look, build script |
 | TommyMaster | `effects/` | the whole mix: auto level to a loudness, glue, tape, air, true-peak limiter | look, build script |
-| TommyRompler | `sampler/` | plays sample sets by bank and program, for Genos styles in JJazzLab | build script |
+| TommyRompler | `sampler/` | plays sample sets by bank and program, for arranger styles in JJazzLab | build script |
 
 Renamed on 2026-12-18: TommyTines is TommyEPiano, TommyTone TommyOrgan, TommyTiano (first TommyGrand) TommyPiano, TommyToms (first
 TommyDrum) TommyDrums. Only the names a person sees changed: the plug-in codes, and with them the ids a host saves, are the same, and so
