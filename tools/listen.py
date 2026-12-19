@@ -22,7 +22,15 @@ VERBS = [("dry", "Tørt"), ("kCathedral5", "Hall: kCathedral5"), ("kGuitarHall2"
 SONG_VERBS = [VERBS[0], ("now", "Hallen som brukes i dag"), *VERBS[1:]]
 CHAINS = [("dry", "Uten master"), ("air", "Air4"), ("nc3", "Air4 + NC-17, LOUDER 3 dB"), ("nc6", "Air4 + NC-17, LOUDER 6 dB"), ("glue", "Limkompressor (ButterComp2) + Air4"),
           ("gluenc3", "Limkompressor + Air4 + NC-17, 3 dB"), ("tape", "Tape (ToTape9) + Air4"), ("tapenc3", "Tape + Air4 + NC-17, 3 dB")]
+MASTERS = [("dry", "Uten master (slik den kom, ca. -20 LUFS)"), ("default", "TommyMaster som den starter: mål -9 LUFS"), ("t11", "TommyMaster, mål -11 LUFS"),
+           ("t14", "TommyMaster, mål -14 LUFS (strømmetjenestenes nivå)"), ("limitonly", "Bare auto-nivå og limiter, mål -9 (uten glue, tape, air, louder)")]
 GROUPS = [  # heading, what it is, [(file, name)]
+    ("NYEST: TommyMaster, rockelåt", "Den ferdige pluginen, med standardinnstillingene: auto-nivå, glue, tape, air, NC-17 3 dB og limiter på -1 dBTP. Her er "
+     "de IKKE like sterke: volumet er poenget. Hør om -9 blir for presset, og hva tape og resten gjør mot «bare limiter». Auto-nivået stanser når "
+     "kjeden tar mer enn 6 dB; da blir det litt under målet.",
+     [(f"FX-master-bv-dry" if i == "dry" else f"TommyMaster-bv-{i}", n) for i, n in MASTERS]),
+    ("NYEST: TommyMaster, akustisk låt", "Det samme på låta med piano og akustiske gitarer. Den når ikke helt -9 (ca. -10,2): den siste LU-en ville kostet over 6 dB ekstra press.",
+     [(f"FX-master-ww-dry" if i == "dry" else f"TommyMaster-ww-{i}", n) for i, n in MASTERS]),
     ("NY: TommyFX chorus-typer, kassegitar", "Juno-60 (to BBD-er i motfase, målt av pendragon-andyh), Dimension D (fire knapper, Florian Anwanders tabell) og en strykeensemble, ved siden av dagens chorus. Alle like sterke, full mix, uten romklang.",
      [(f"TommyFX-chorus-guitar-{i}", m) for i, m in [('dry', 'Tørr'), ('chorus', 'Dagens chorus'), ('juno1', 'Juno I'), ('juno2', 'Juno II'), ('juno12', 'Juno I+II'), ('dim1', 'Dimension 1'), ('dim2', 'Dimension 2'), ('dim3', 'Dimension 3'), ('dim4', 'Dimension 4'), ('ensemble', 'Ensemble')]]),
     ("NY: TommyFX chorus-typer, synth-strykere", "Juno-60 (to BBD-er i motfase, målt av pendragon-andyh), Dimension D (fire knapper, Florian Anwanders tabell) og en strykeensemble, ved siden av dagens chorus. Alle like sterke, full mix, uten romklang.",
