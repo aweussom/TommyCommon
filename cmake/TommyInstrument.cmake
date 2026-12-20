@@ -1,15 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# TommyInstrument.cmake - builds an instrument from the shared shell. Windows 11, VST3, MSVC. Nothing else.
+# TommyInstrument.cmake - builds an instrument from the shared shell: Windows 11 with MSVC (common/build.ps1), Linux with
+# GCC/Clang (cmake directly; the pi branch).
 #
 #   include(../../common/cmake/TommyInstrument.cmake)
 #   tommy_instrument(TommyEPiano CODE TmTn ENGINE <library target> SOURCES product/Product.cpp)
-if(NOT MSVC)
-  message(FATAL_ERROR "Build with MSVC: common/build.ps1 <instrument folder>")
-endif()
-
 set(TOMMY_COMMON "${CMAKE_CURRENT_LIST_DIR}/..")
 set(JUCE_DIR "${TOMMY_COMMON}/../../JUCE" CACHE PATH "The JUCE checkout (9.0.5)")
-set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>") # no redistributable to install
+if(MSVC)
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>") # no redistributable to install
+endif()
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_POLICY_DEFAULT_CMP0091 NEW)
