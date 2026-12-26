@@ -13,6 +13,7 @@ param(
     [Parameter(Mandatory)][string]$Instrument,
     [switch]$Test,
     [switch]$Install,
+    [string]$Name, # the plug-in's name when the folder is named otherwise (sampler\TommyRompler-main is TommyRompler's main branch)
     [int]$Jobs = [math]::Max(2, [int]([Environment]::ProcessorCount / 2))
 )
 $ErrorActionPreference = 'Stop'
@@ -21,7 +22,7 @@ $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
 $source = if ([IO.Path]::IsPathRooted($Instrument)) { $Instrument } else { Join-Path $root $Instrument }
-$name = Split-Path -Leaf $source
+$name = if ($Name) { $Name } else { Split-Path -Leaf $source }
 $build = Join-Path $source 'build'
 
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
