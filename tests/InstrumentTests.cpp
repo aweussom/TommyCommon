@@ -29,7 +29,7 @@ TEST_CASE ("The product table is sound", "[product]")
         CHECK (tw::parameterHelp (id).length() > 15);
         CHECK (tw::parameterHelp (id).endsWithChar ('.'));
     }
-    CHECK (plugin.getParameters().size() == tw::allParameterIds().size());
+    CHECK (plugin.getParameters().size() == tw::allParameterIds().size() + 1); // and "Ready", which no state holds
     for (const auto& m : p.modules)
         for (const auto& [id, label] : m.items)
             CHECK (plugin.state().getParameter (id) != nullptr);

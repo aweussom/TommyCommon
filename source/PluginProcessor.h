@@ -147,6 +147,10 @@ private:
     std::atomic<tw::InstrumentVoice*> retired_ { nullptr };
     std::atomic<double> hostRate_ { 48000.0 };
     std::atomic<bool> rebuild_ { false };
+    // "Ready" (Product::reportsReady): what the loader built last, against what is wanted now
+    void updateReady();
+    juce::AudioParameterBool* ready_ = nullptr;
+    std::atomic<int64_t> builtSignature_ { -1 };
     std::atomic<int64_t> readyGeneration_ { -1 };
     std::atomic<float> meterLeft_ { 0.0f }, meterRight_ { 0.0f }, meterLimiter_ { 1.0f }; // audio -> message thread
 

@@ -54,6 +54,10 @@ PluginProcessor::PluginProcessor()
     apvts_.state.setProperty (tw::PresetManager::kNameProperty, presets_.factoryNames()[0], nullptr);
     apvts_.state.setProperty ("presetFactory", true, nullptr);
 
+    // outside the value tree, so that no state or preset holds it; a meter's category is what makes it read-only in VST3
+    addParameter (ready_ = new juce::AudioParameterBool (juce::ParameterID { "ready", 1 }, "Ready", false,
+                          juce::AudioParameterBoolAttributes().withAutomatable (false).withCategory (juce::AudioProcessorParameter::outputMeter)));
+
     // the delay lines are allocated for the longest time once
     fx_.setDelayTime (4.0);
     fx_.init (48000.0);
@@ -108,6 +112,18 @@ void PluginProcessor::build (const tw::VoiceConfig& config)
     keyLo_.store (voice->lowestKey());
     keyHi_.store (voice->highestKey());
     delete pending_.exchange (voice.release());
+    builtSignature_.store (signatureOf (config));
+}
+
+// Off goes out with the block that first sees a change (processBlock calls this before anything else); on comes from the message
+// thread's timer, also when no block is processed.
+void PluginProcessor::updateReady()
+{
+    if (ready_ == nullptr)
+        return;
+    const bool ready = !rebuild_.load() && builtSignature_.load() == wantedSignature();
+    if (ready != ready_->get())
+        ready_->setValueNotifyingHost (ready ? 1.0f : 0.0f);
 }
 
 void PluginProcessor::run()
@@ -438,6 +454,8 @@ void PluginProcessor::updateEffects()
 void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     juce::ScopedNoDenormals noDenormals;
+    if (ready_ != nullptr && ready_->get())
+        updateReady();
     const int n = buffer.getNumSamples();
     keyboardState_.processNextMidiBuffer (midi, 0, n, true);
     adoptPending();
@@ -569,6 +587,7 @@ PluginProcessor::OutputLevel PluginProcessor::takeOutputLevel()
 
 void PluginProcessor::dispatchMidi()
 {
+    updateReady();
     midiLearn_.dispatch();
     for (auto& link : links_)
         if (const float v = link->moved.exchange (Link::kUnmoved); v > Link::kUnmoved)
