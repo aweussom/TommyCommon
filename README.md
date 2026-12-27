@@ -1,7 +1,7 @@
 # Tommy instruments: the common part
 
-**[Download all the Tommy instruments for Windows (TommyInstruments-Setup.exe, 2 MB)](https://github.com/aweussom/TommyCommon/releases/latest/download/TommyInstruments-Setup.exe)**: tick the ones you
-want; it fetches each from its own repository and installs it. Windows 10 or 11, 64-bit; it installs the VST3 plug-in where every host looks for it. Windows may say the installer is from an
+**[Download all the Tommy instruments for Windows (TommyInstruments-Setup.exe, 2 MB)](https://github.com/aweussom/TommyCommon/releases/latest/download/TommyInstruments-Setup.exe)**: untick the ones you
+don't want; it fetches each from its own repository and installs it. Windows 10 or 11, 64-bit; it installs the VST3 plug-in where every host looks for it. Windows may say the installer is from an
 unknown publisher (it is not code-signed): click *More info*, then *Run anyway*. Uninstall it under *Settings > Apps*.
 
 The installers are made by `installer/make.ps1` (Inno Setup 6): `pwsh -File common\installer\make.ps1 piano\TommyPiano 0.1.0`, or `all`.
@@ -18,16 +18,16 @@ beside this one; none builds without it.
 [JJazzLab](https://github.com/jjazzboss/JJazzLab): the voices those styles use most, at one level with each other, chosen by program
 change or by name, with one effect rack per track. They are ordinary VST3 plug-ins, though, and play in any host, for anything.
 
-| Plug-in | Folder | What | Uses from here |
-|---|---|---|---|
-| TommyEPiano | `elpiano/` | electric pianos, Clavinet, FM | everything |
-| TommyOrgan | `organ/` | tonewheel, combo and theatre organs | everything |
-| TommyPiano | `piano/` | acoustic pianos, electric grand | everything |
-| TommyLeslie | `effects/` | rotary speaker, an effect | look, build script |
-| TommyDrums | `drums/` | sampled drum kits, private | look, build script |
-| TommyFX | `effects/` | equalizer, compressor, modulation, delay, reverb for one track | look, build script |
-| TommyMaster | `effects/` | the whole mix: auto level to a loudness, glue, tape, air, true-peak limiter | look, build script |
-| TommyRompler | `sampler/` | plays sample sets by bank and program, for arranger styles in JJazzLab | build script |
+| Plug-in | Folder | What | Uses from here | Installer |
+|---|---|---|---|---|
+| [TommyEPiano](https://github.com/aweussom/TommyEPiano) | `elpiano/` | electric pianos, Clavinet, FM | everything | [download](https://github.com/aweussom/TommyEPiano/releases/latest/download/TommyEPiano-Setup.exe) |
+| [TommyOrgan](https://github.com/aweussom/TommyOrgan) | `organ/` | tonewheel, combo, theatre and church organs | everything | [download](https://github.com/aweussom/TommyOrgan/releases/latest/download/TommyOrgan-Setup.exe) |
+| [TommyPiano](https://github.com/aweussom/TommyPiano) | `piano/` | acoustic pianos, electric grand | everything | [download](https://github.com/aweussom/TommyPiano/releases/latest/download/TommyPiano-Setup.exe) |
+| [TommyLeslie](https://github.com/aweussom/TommyLeslie) | `effects/` | rotary speaker, an effect | look, build script | [download](https://github.com/aweussom/TommyLeslie/releases/latest/download/TommyLeslie-Setup.exe) |
+| TommyDrums | `drums/` | sampled drum kits, private | look, build script | |
+| [TommyFX](https://github.com/aweussom/TommyFX) | `effects/` | equalizer, compressor, modulation, delay, reverb for one track | look, build script | [download](https://github.com/aweussom/TommyFX/releases/latest/download/TommyFX-Setup.exe) |
+| [TommyMaster](https://github.com/aweussom/TommyMaster) | `effects/` | the whole mix: auto level to a loudness, glue, tape, air, true-peak limiter | look, build script | [download](https://github.com/aweussom/TommyMaster/releases/latest/download/TommyMaster-Setup.exe) |
+| [TommyRompler](https://github.com/aweussom/TommyRompler) | `sampler/` | plays sample sets by bank and program, for arranger styles in JJazzLab | build script | [download](https://github.com/aweussom/TommyRompler/releases/latest/download/TommyRompler-Setup.exe) |
 
 Renamed on 2026-12-18: TommyTines is TommyEPiano, TommyTone TommyOrgan, TommyTiano (first TommyGrand) TommyPiano, TommyToms (first
 TommyDrum) TommyDrums. Only the names a person sees changed: the plug-in codes, and with them the ids a host saves, are the same, and so
