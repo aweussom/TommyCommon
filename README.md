@@ -29,12 +29,7 @@ change or by name, with one effect rack per track. They are ordinary VST3 plug-i
 | [TommyMaster](https://github.com/aweussom/TommyMaster) | `effects/` | the whole mix: auto level to a loudness, glue, tape, air, true-peak limiter | look, build script | [download](https://github.com/aweussom/TommyMaster/releases/latest/download/TommyMaster-Setup.exe) |
 | [TommyRompler](https://github.com/aweussom/TommyRompler) | `sampler/` | plays sample sets by bank and program, for arranger styles in JJazzLab | build script | [download](https://github.com/aweussom/TommyRompler/releases/latest/download/TommyRompler-Setup.exe) |
 
-Renamed on 2026-12-18: TommyTines is TommyEPiano, TommyTone TommyOrgan, TommyTiano (first TommyGrand) TommyPiano, TommyToms (first
-TommyDrum) TommyDrums. Only the names a person sees changed: the plug-in codes, and with them the ids a host saves, are the same, and so
-are the tags inside a saved state and the preset folders (`Product::name`, and `TommyDrum` in TommyDrums). A project saved with an old name
-opens with the new one in a host that finds plug-ins by their id; a host that names the file (`TommyTiano.vst3`) must be told the new one.
-
-The shell is the panel, presets, MIDI learn, resampler, reverb, limiter and the MK8 effect chain. It comes from ToneWerk (`UPSTREAM.md`), GPL-3.0-or-later.
+The shell (panel, presets, MIDI learn, resampler, reverb, limiter and the MK8 effect chain) started from [ToneWerk](https://github.com/Michi71/ToneWerk) by Michi71 and has been changed and extended here (`UPSTREAM.md`). GPL-3.0-or-later.
 
 An instrument adds two things:
 
