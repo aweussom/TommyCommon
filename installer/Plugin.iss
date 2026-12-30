@@ -8,19 +8,19 @@
 
 [Setup]
 AppId={{{#Id}}
-AppName={#Name}
+AppName={#Product}
 AppVersion={#Version}
-AppVerName={#Name} {#Version}
+AppVerName={#Product} {#Version}
 AppPublisher=Tommy Leonhardsen
-AppPublisherURL=https://github.com/aweussom/{#Name}
-AppSupportURL=https://github.com/aweussom/{#Name}/issues
+AppPublisherURL=https://github.com/aweussom/{#Product}
+AppSupportURL=https://github.com/aweussom/{#Product}/issues
 AppComments={#What}
 DefaultDirName={autocf}\VST3
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 DisableReadyPage=no
 UninstallFilesDir={autopf}\Tommy\{#Name}
-UninstallDisplayName={#Name} (VST3)
+UninstallDisplayName={#Product} (VST3)
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=dialog commandline
 ArchitecturesAllowed=x64compatible
@@ -43,10 +43,11 @@ Name: "no"; MessagesFile: "compiler:Languages\Norwegian.isl"
 
 [InstallDelete]
 ; an older copy goes first, so nothing of it is left behind in the bundle
+Type: filesandordirs; Name: "{app}\{#Product}.vst3"
 Type: filesandordirs; Name: "{app}\{#Name}.vst3"
 
 [Files]
-Source: "{#Bundle}\*"; DestDir: "{app}\{#Name}.vst3"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "{#Bundle}\*"; DestDir: "{app}\{#Product}.vst3"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{app}\{#Name}.vst3"
+Type: filesandordirs; Name: "{app}\{#Product}.vst3"

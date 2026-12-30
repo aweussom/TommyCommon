@@ -8,7 +8,7 @@ AppId={{B1859E5D-5E8A-41C9-9640-BA451C3954D1}
 AppName=Tommy Instruments
 AppVersion={#Version}
 AppPublisher=Tommy Leonhardsen
-AppPublisherURL=https://github.com/aweussom/TommyCommon
+AppPublisherURL=https://github.com/aweussom/Wcommon
 CreateAppDir=no
 Uninstallable=no
 DisableProgramGroupPage=yes
@@ -30,13 +30,13 @@ Name: "all"; Description: "Everything"
 Name: "custom"; Description: "Let me choose"; Flags: iscustom
 
 [Components]
-Name: "TommyPiano"; Description: "TommyPiano: acoustic pianos (a large download, about 900 MB)"; Types: all
-Name: "TommyEPiano"; Description: "TommyEPiano: Rhodes, Wurlitzer, Clavinet, FM pianos"; Types: all
-Name: "TommyOrgan"; Description: "TommyOrgan: tonewheel and combo organs, with a rotary speaker"; Types: all
-Name: "TommyLeslie"; Description: "TommyLeslie: the rotary speaker as an effect"; Types: all
-Name: "TommyFX"; Description: "TommyFX: equalizer, compressor, modulation, delay, reverb"; Types: all
-Name: "TommyMaster"; Description: "TommyMaster: the whole mix as loud as records, never above -1 dBTP"; Types: all
-Name: "TommyRompler"; Description: "TommyRompler: a General MIDI sample player, for the arranger styles (about 450 MB)"; Types: all
+Name: "TommyPiano"; Description: "Wpiano: acoustic pianos (a large download, about 900 MB)"; Types: all
+Name: "TommyEPiano"; Description: "Wepiano: Rhodes, Wurlitzer, Clavinet, FM pianos"; Types: all
+Name: "TommyOrgan"; Description: "Worgan: tonewheel and combo organs, with a rotary speaker"; Types: all
+Name: "TommyLeslie"; Description: "Wleslie: the rotary speaker as an effect"; Types: all
+Name: "TommyFX"; Description: "Wfx: equalizer, compressor, modulation, delay, reverb"; Types: all
+Name: "TommyMaster"; Description: "Wmaster: the whole mix as loud as records, never above -1 dBTP"; Types: all
+Name: "TommyRompler"; Description: "Wrompler: a General MIDI sample player, for the arranger styles (about 450 MB)"; Types: all
 
 [Code]
 var

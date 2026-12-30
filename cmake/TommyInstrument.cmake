@@ -24,6 +24,10 @@ function(tommy_engine_options target)
 endfunction()
 
 function(tommy_instrument name)
+  # the user's name for it: TommyEPiano is Wepiano (2026-12-30). The folder and the CMake target keep the old one.
+  string(REGEX REPLACE "^Tommy" "" rest "${name}")
+  string(TOLOWER "${rest}" rest)
+  set(product "W${rest}")
   cmake_parse_arguments(T "" "CODE;ENGINE" "SOURCES" ${ARGN})
 
   # the MK8 preamp and effect chain (namespace pmp)
@@ -35,7 +39,7 @@ function(tommy_instrument name)
     "${TOMMY_COMMON}/assets/fonts/Inter-Medium.ttf" "${TOMMY_COMMON}/assets/fonts/Inter-SemiBold.ttf")
 
   juce_add_plugin(${name}
-    PRODUCT_NAME "${name}" COMPANY_NAME "Aweussom" BUNDLE_ID "com.aweussom.${name}"
+    PRODUCT_NAME "${product}" COMPANY_NAME "Aweussom" BUNDLE_ID "com.aweussom.${name}"
     PLUGIN_MANUFACTURER_CODE Awsm PLUGIN_CODE ${T_CODE}
     FORMATS VST3 VST3_CATEGORIES Instrument Synth
     IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE
@@ -62,7 +66,7 @@ function(tommy_instrument name)
     file(GLOB tests CONFIGURE_DEPENDS "${TOMMY_COMMON}/tests/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp")
     add_executable(Tests ${tests} ${TOMMY_RESOURCES})
     target_link_libraries(Tests PRIVATE TommyShell Catch2::Catch2)
-    target_compile_definitions(Tests PRIVATE JucePlugin_Name="${name}" JUCE_STANDALONE_APPLICATION=0
+    target_compile_definitions(Tests PRIVATE JucePlugin_Name="${product}" JUCE_STANDALONE_APPLICATION=0
       JUCE_MODAL_LOOPS_PERMITTED=1 _CRT_SECURE_NO_WARNINGS)
     enable_testing()
     add_test(NAME ${name} COMMAND Tests)

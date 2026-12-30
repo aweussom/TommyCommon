@@ -29,10 +29,11 @@ function Build-One([string] $f) {
     $p = $plugins[$f]
     if (-not $p) { throw "$f is not one of: $($plugins.Keys -join ', ')" }
     $name = Split-Path $f -Leaf
+    $product = 'W' + ($name -replace '^Tommy', '').ToLowerInvariant()
     & pwsh -NoProfile -File "$root\common\build.ps1" $f -Test
     if ($LASTEXITCODE) { throw "$name did not build" }
-    $bundle = "$root\$f\build\${name}_artefacts\Release\VST3\$name.vst3"
-    & $iscc /Q "/DName=$name" "/DVersion=$Version" "/DId=$($p.Id)" "/DBundle=$bundle" "/DRepo=$root\$f" "/DOutput=$out" "/DWhat=$($p.What)" "$PSScriptRoot\Plugin.iss"
+    $bundle = "$root\$f\build\${name}_artefacts\Release\VST3\$product.vst3"
+    & $iscc /Q "/DName=$name" "/DProduct=$product" "/DVersion=$Version" "/DId=$($p.Id)" "/DBundle=$bundle" "/DRepo=$root\$f" "/DOutput=$out" "/DWhat=$($p.What)" "$PSScriptRoot\Plugin.iss"
     if ($LASTEXITCODE) { throw "the installer of $name failed" }
     $size = (Get-Item "$out\$name-Setup.exe").Length / 1MB
     Write-Host ("{0}-Setup.exe: {1:N0} MB" -f $name, $size)

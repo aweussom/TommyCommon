@@ -24,6 +24,8 @@ $root = Split-Path -Parent $PSScriptRoot
 $source = if ([IO.Path]::IsPathRooted($Instrument)) { $Instrument } else { Join-Path $root $Instrument }
 $name = if ($Name) { $Name } else { Split-Path -Leaf $source }
 $build = Join-Path $source 'build'
+# the target is named as the folder (TommyFX), the plug-in as the user wants it (Wfx)
+$product = 'W' + ($name -replace '^Tommy', '').ToLowerInvariant()
 
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -45,7 +47,7 @@ if ($Test) { $targets += 'Tests' }
 cmake --build $build --parallel $Jobs --target $targets
 if ($LASTEXITCODE) { throw 'Build failed' }
 
-$plugin = Join-Path $build "${name}_artefacts\Release\VST3\$name.vst3"
+$plugin = Join-Path $build "${name}_artefacts\Release\VST3\$product.vst3"
 if ($Test) {
     & "$build\Tests.exe"
     if ($LASTEXITCODE) { throw 'Tests failed' }
@@ -60,14 +62,14 @@ if ($Test) {
 if ($Install) {
     $folder = Join-Path $env:LOCALAPPDATA 'Programs\Common\VST3'
     $null = New-Item -ItemType Directory -Force -Path $folder
-    $target = Join-Path $folder "$name.vst3"
+    $target = Join-Path $folder "$product.vst3"
     # moved aside first: a host that has the plug-in loaded holds its DLL, and the move then fails with nothing touched (a delete
     # took Resources away and left the DLL, 2026-12-18, and JJazzLab could not start without the parameter table)
     $old = "$target.old"
     if (Test-Path $old) { Remove-Item -Recurse -Force -LiteralPath $old }
     if (Test-Path $target) {
         try { Rename-Item -LiteralPath $target -NewName (Split-Path -Leaf $old) -ErrorAction Stop }
-        catch { throw "$name is in use (a host has it loaded): close the host and install again. Nothing was changed." }
+        catch { throw "$product is in use (a host has it loaded): close the host and install again. Nothing was changed." }
     }
     Copy-Item -Recurse -LiteralPath $plugin -Destination $target
     if (Test-Path $old) { Remove-Item -Recurse -Force -LiteralPath $old }

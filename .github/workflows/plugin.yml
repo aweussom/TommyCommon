@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # The release of one Tommy plug-in, built on GitHub's Windows machine: called by the plug-in's own repository (.github/workflows/release.yml).
-# It lays the folders out as on the user's machine (JUCE beside instruments\, TommyCommon as instruments\common), builds the plug-in and
+# It lays the folders out as on the user's machine (JUCE beside instruments\, Wcommon as instruments\common), builds the plug-in and
 # its tests through installer\make.ps1 (which runs them) and makes the installer. A tag v1.2.3 publishes it as that release; started by
 # hand it only keeps the installer as the run's artefact, to try.
 name: plugin
@@ -27,7 +27,7 @@ jobs:
         shell: pwsh
     steps:
       - uses: actions/checkout@v5
-        with: { repository: aweussom/TommyCommon, path: instruments/common }
+        with: { repository: aweussom/Wcommon, path: instruments/common }
       - uses: actions/checkout@v5
         with: { path: "instruments/${{ inputs.folder }}" }
       - uses: actions/checkout@v5
