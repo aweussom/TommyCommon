@@ -6,6 +6,8 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <cmath>
+
 using namespace tommy_test;
 
 TEST_CASE ("The product table is sound", "[product]")
@@ -317,6 +319,24 @@ TEST_CASE ("Render every instrument to a file", "[.render]")
 }
 
 // share of one core's real time: Tests "[.cpu]"
+TEST_CASE ("Every parameter tells the host a number from 0 to 1", "[state]")
+{
+    // a list of one (a product with one instrument) once told 0 / 0
+    PluginProcessor plugin;
+    start (plugin, 48000.0);
+    for (auto* p : plugin.getParameters())
+    {
+        INFO (p->getName (64));
+        CHECK (std::isfinite (p->getValue()));
+        CHECK ((p->getValue() >= 0.0f && p->getValue() <= 1.0f));
+        CHECK (std::isfinite (p->getDefaultValue()));
+        CHECK ((p->getDefaultValue() >= 0.0f && p->getDefaultValue() <= 1.0f));
+        CHECK (std::isfinite (p->getValueForText (p->getCurrentValueAsText())));
+        p->setValueNotifyingHost (p->getValue());
+        CHECK (std::isfinite (p->getValue()));
+    }
+}
+
 TEST_CASE ("CPU load", "[.cpu]")
 {
     PluginProcessor plugin;

@@ -194,6 +194,23 @@ namespace
     {
         return std::make_unique<AudioParameterBool> (ParameterID { id, kVersion }, name, def);
     }
+
+    // A list of one: JUCE gives it a range of nothing, and the value a host reads is 0 / 0 (a host showed "-nan" for a product's
+    // one instrument, 2026-12-31). Its value is 0, whatever is asked.
+    struct OnlyChoice final : AudioParameterChoice
+    {
+        using AudioParameterChoice::AudioParameterChoice;
+        float getValue() const override { return 0.0f; }
+        float getDefaultValue() const override { return 0.0f; }
+        float getValueForText (const juce::String&) const override { return 0.0f; }
+    };
+
+    std::unique_ptr<AudioParameterChoice> choice (const char* id, const char* name, const juce::StringArray& list, int def)
+    {
+        if (list.size() == 1)
+            return std::make_unique<OnlyChoice> (ParameterID { id, kVersion }, name, list, 0);
+        return std::make_unique<AudioParameterChoice> (ParameterID { id, kVersion }, name, list, def);
+    }
 } // namespace
 
 Layout createParameterLayout()
@@ -211,8 +228,7 @@ Layout createParameterLayout()
     Layout layout;
 
     auto inst = std::make_unique<juce::AudioProcessorParameterGroup> ("inst", "Instrument", "|");
-    inst->addChild (std::make_unique<AudioParameterChoice> (ParameterID { ids::instrument, kVersion }, "Instrument",
-        instrumentNames(), 0));
+    inst->addChild (choice (ids::instrument, "Instrument", instrumentNames(), 0));
     inst->addChild (number (ids::volume, "Volume", { -48.0f, 12.0f, 0.1f }, 0.0f, "dB"));
     if (product().strikes)
         inst->addChild (number (ids::humanize, "Humanize", { 0.0f, 100.0f, 1.0f }, 50.0f, "%", 0));
@@ -275,7 +291,7 @@ Layout createParameterLayout()
                 juce::StringArray choices;
                 for (const auto* s : c.choices)
                     choices.add (juce::String::fromUTF8 (s));
-                own->addChild (std::make_unique<AudioParameterChoice> (ParameterID { c.id, kVersion }, c.name, choices, int (c.def)));
+                own->addChild (choice (c.id, c.name, choices, int (c.def)));
                 break;
             }
             case ControlKind::Drawbar:
