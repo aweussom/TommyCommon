@@ -24,8 +24,8 @@ $root = Split-Path -Parent $PSScriptRoot
 $source = if ([IO.Path]::IsPathRooted($Instrument)) { $Instrument } else { Join-Path $root $Instrument }
 $name = if ($Name) { $Name } else { Split-Path -Leaf $source }
 $build = Join-Path $source 'build'
-# the target is named as the folder (TommyFX), the plug-in as the user wants it (Wfx)
-$product = 'W' + ($name -replace '^Tommy', '').ToLowerInvariant()
+# the target is named as the folder (TommyFX), the plug-in as the user wants it (Wfx); a folder with the new name keeps it (Wacoustic)
+$product = if ($name -cmatch '^W[a-z]') { $name } else { 'W' + ($name -replace '^Tommy', '').ToLowerInvariant() }
 
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath

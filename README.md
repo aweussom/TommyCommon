@@ -23,6 +23,7 @@ change or by name, with one effect rack per track. They are ordinary VST3 plug-i
 | [Wepiano](https://github.com/aweussom/Wepiano) | `elpiano/` | electric pianos, Clavinet, FM | everything | [download](https://github.com/aweussom/Wepiano/releases/latest/download/TommyEPiano-Setup.exe) |
 | [Worgan](https://github.com/aweussom/Worgan) | `organ/` | tonewheel, combo, theatre and church organs | everything | [download](https://github.com/aweussom/Worgan/releases/latest/download/TommyOrgan-Setup.exe) |
 | [Wpiano](https://github.com/aweussom/Wpiano) | `piano/` | acoustic pianos, electric grand | everything | [download](https://github.com/aweussom/Wpiano/releases/latest/download/TommyPiano-Setup.exe) |
+| [Wacoustic](https://github.com/aweussom/Wacoustic) | `guitar/` | a steel-string guitar, computed as it is played: no samples | everything | none yet: built from source |
 | [Wleslie](https://github.com/aweussom/Wleslie) | `effects/` | rotary speaker, an effect | look, build script | [download](https://github.com/aweussom/Wleslie/releases/latest/download/TommyLeslie-Setup.exe) |
 | Wdrums | `drums/` | sampled drum kits, private | look, build script | |
 | [Wfx](https://github.com/aweussom/Wfx) | `effects/` | equalizer, compressor, modulation, delay, reverb for one track | look, build script | [download](https://github.com/aweussom/Wfx/releases/latest/download/TommyFX-Setup.exe) |

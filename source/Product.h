@@ -131,6 +131,10 @@ struct Product
     std::vector<CcLink> ccLinks;
 
     std::unique_ptr<engines::SoundEngine> (*create) (int family, const engines::Setup& setup, std::string* error);
+
+    // Milliseconds from a note-on to its note that the product's engines take of themselves, every one of them and for every note
+    // (a guitar's pick lies on the string before the note sounds). The plug-in tells the host, on top of the resampler's delay.
+    double engineLatencyMs = 0.0;
 };
 
 const Product& product(); // the product's own product/Product.cpp

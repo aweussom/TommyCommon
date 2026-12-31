@@ -155,29 +155,30 @@ TEST_CASE ("A MIDI program change loads the factory preset of its number", "[mid
 {
     PluginProcessor plugin;
     const auto names = plugin.presets().factoryNames();
+    const int program = juce::jmin (3, names.size() - 1); // a product may have fewer than four
     // one program for the host: the factory presets as host programs broke pluginval's state restoration (VST3 "Program")
     CHECK (plugin.getNumPrograms() == 1);
 
     // off from the start: another instrument's program numbers change nothing
     const auto before = plugin.presets().currentName();
-    send (plugin, { juce::MidiMessage::programChange (1, 3) });
+    send (plugin, { juce::MidiMessage::programChange (1, program) });
     CHECK (plugin.presets().currentName() == before);
     auto* programs = plugin.state().getParameter (tw::ids::midiPrograms);
     programs->setValueNotifyingHost (1.0f);
 
-    send (plugin, { juce::MidiMessage::programChange (1, 3) });
-    CHECK (plugin.presets().currentName() == names[3]);
+    send (plugin, { juce::MidiMessage::programChange (1, program) });
+    CHECK (plugin.presets().currentName() == names[program]);
     CHECK (plugin.presets().currentIsFactory());
     CHECK (programs->getValue() > 0.5f); // no preset turns it off
 
     // beyond the list: nothing happens
     send (plugin, { juce::MidiMessage::programChange (1, 127) });
-    CHECK (plugin.presets().currentName() == names[3]);
+    CHECK (plugin.presets().currentName() == names[program]);
 
     // the same program again restores the preset after an edit
     auto* volume = plugin.state().getParameter (tw::ids::volume);
     volume->setValueNotifyingHost (0.2f);
-    send (plugin, { juce::MidiMessage::programChange (1, 3) });
+    send (plugin, { juce::MidiMessage::programChange (1, program) });
     CHECK (!near (volume->getValue(), 0.2f));
 }
 

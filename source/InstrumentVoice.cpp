@@ -29,7 +29,8 @@ InstrumentVoice::InstrumentVoice (const VoiceConfig& config) : config_ (config)
 int InstrumentVoice::latencyFor (double hostRate)
 {
     const double lowestRatio = juce::jmin (1.0, kCalibrationRate / hostRate) * std::exp2 (-kMaxTuneCents / 1200.0);
-    return int (std::ceil (Resampler::kHalfTaps / lowestRatio));
+    const double engine = product().engineLatencyMs * 1e-3 * hostRate * std::exp2 (kMaxTuneCents / 1200.0);
+    return int (std::ceil (Resampler::kHalfTaps / lowestRatio + engine));
 }
 
 void InstrumentVoice::delay (float* left, float* right, int n)

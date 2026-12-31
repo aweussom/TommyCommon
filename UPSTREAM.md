@@ -15,6 +15,7 @@ Changed:
 
 - What named ToneWerk or its three engines now comes from `source/Product.h`.
 - Engines are stereo, know the MIDI channel, and may have live controls.
+- A product may tell a delay its engines take of themselves (`Product::engineLatencyMs`): it is added to the latency the host is told.
 - The panel is in Inter. In ToneWerk the font is loaded but not used: JUCE asks only the default look for a typeface.
 - No background picture.
 - MSVC: `api/vec4.h` replaces the compiler vectors of GCC and Clang; the banks are Windows resources instead of source text.

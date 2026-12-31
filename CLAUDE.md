@@ -13,6 +13,6 @@ Read `README.md` first. Directions for all the instruments are in `../elpiano/To
   engine in the background and the old one rings out.
 - A `CcLink` acts on the audio thread at the sample it arrives, so it works in an offline render; the parameter follows later.
 - No fast math (the engines' `key_voice.cpp` refuses it).
-- A change here is a change to three instruments: run all three with `-Test`. Without `-Test` the script does not
+- A change here is a change to four instruments (Wepiano, Worgan, Wpiano, Wacoustic): run all four with `-Test`. Without `-Test` the script does not
   rebuild `Tests.exe`, so `[.cpu]` then measures the old code.
 - Files from ToneWerk keep their author's SPDX line and style.

@@ -151,7 +151,10 @@ struct Viewer final : juce::JUCEApplication
         for (auto* q : p.getParameters())
             if (q->getName (64) == "Instrument")
                 choice = q;
-        const int count = choice != nullptr ? choice->getNumSteps() : 1;
+        // A list of one has no steps to a VST3 host, and JUCE then answers with its number for "any value" (0x7fffffff): the one
+        // instrument was played over and over, for ever (Wacoustic, 2026-12-31).
+        const int steps = choice != nullptr ? choice->getNumSteps() : 1;
+        const int count = steps >= 1 && steps <= 1024 ? steps : 1;
         bool good = true;
         for (int i = 0; i < count; ++i)
         {

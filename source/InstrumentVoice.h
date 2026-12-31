@@ -15,6 +15,7 @@
 
 #include <array>
 #include <atomic>
+#include <cmath>
 #include <memory>
 
 namespace tw
@@ -52,13 +53,15 @@ public:
     void prepare (double hostRate, int maxFrames, int latencyFrames = 0);
 
     // The longest delay a voice has at a host rate [host frames]: the resampler's lookahead at the lowest ratio, i.e. a
-    // physical model (calibration rate) tuned all the way down. The plugin reports it to the host and pads every voice to it,
-    // so the latency does not change with the instrument or the tuning.
+    // physical model (calibration rate) tuned all the way down, and the engine's own (Product::engineLatencyMs) at that tuning.
+    // The plugin reports it to the host and pads every voice to it, so the latency does not change with the instrument or the tuning.
     static constexpr double kCalibrationRate = 44100.0;
     static constexpr double kMaxTuneCents = 100.0;
     static int latencyFor (double hostRate);
     // this voice's own delay [host frames] and the padding on top of it
-    double ownLatency() const { return resample_ ? double (resampler_.lookahead()) / resampler_.ratio() : 0.0; }
+    double ownLatency() const { return (resample_ ? double (resampler_.lookahead()) / resampler_.ratio() : 0.0) + engineLatency(); }
+    // the engine's own delay (Product::engineLatencyMs) [host frames]: the tuning shortens or lengthens it, as every time in the engine
+    double engineLatency() const { return product().engineLatencyMs * 1e-3 * hostRate_ * std::exp2 (-double (config_.tuneCents) / 1200.0); }
     int padding() const { return int (padLeft_.size()); }
     double hostRate() const { return hostRate_; }
     int maxFrames() const { return maxFrames_; }

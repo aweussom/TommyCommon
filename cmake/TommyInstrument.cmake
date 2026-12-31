@@ -25,9 +25,14 @@ endfunction()
 
 function(tommy_instrument name)
   # the user's name for it: TommyEPiano is Wepiano (2026-12-30). The folder and the CMake target keep the old one.
-  string(REGEX REPLACE "^Tommy" "" rest "${name}")
-  string(TOLOWER "${rest}" rest)
-  set(product "W${rest}")
+  # One made after that day has the new name from the start (Wacoustic) and keeps it.
+  if(name MATCHES "^W[a-z]")
+    set(product "${name}")
+  else()
+    string(REGEX REPLACE "^Tommy" "" rest "${name}")
+    string(TOLOWER "${rest}" rest)
+    set(product "W${rest}")
+  endif()
   cmake_parse_arguments(T "" "CODE;ENGINE" "SOURCES" ${ARGN})
 
   # the MK8 preamp and effect chain (namespace pmp)
