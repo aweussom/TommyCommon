@@ -73,5 +73,5 @@ jobs:
         if: github.ref_type == 'tag'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          $name = Split-Path -Leaf "${{ inputs.folder }}"
+          $name = 'W' + ((Split-Path -Leaf "${{ inputs.folder }}") -replace '^Tommy', '').ToLowerInvariant()  # its product name, as make.ps1 makes it
           gh release create $env:GITHUB_REF_NAME "instruments/common/build/installers/$name-Setup.exe" -R $env:GITHUB_REPOSITORY --title "$name $($env:GITHUB_REF_NAME.TrimStart('v'))" --generate-notes

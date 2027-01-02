@@ -35,15 +35,15 @@ function Build-One([string] $f) {
     $bundle = "$root\$f\build\${name}_artefacts\Release\VST3\$product.vst3"
     & $iscc /Q "/DName=$name" "/DProduct=$product" "/DVersion=$Version" "/DId=$($p.Id)" "/DBundle=$bundle" "/DRepo=$root\$f" "/DOutput=$out" "/DWhat=$($p.What)" "$PSScriptRoot\Plugin.iss"
     if ($LASTEXITCODE) { throw "the installer of $name failed" }
-    $size = (Get-Item "$out\$name-Setup.exe").Length / 1MB
-    Write-Host ("{0}-Setup.exe: {1:N0} MB" -f $name, $size)
-    if ($size -ge 2000) { Write-Warning "$name-Setup.exe is over GitHub's 2 GB for one file" }
+    $size = (Get-Item "$out\$product-Setup.exe").Length / 1MB
+    Write-Host ("{0}-Setup.exe: {1:N0} MB" -f $product, $size)
+    if ($size -ge 2000) { Write-Warning "$product-Setup.exe is over GitHub's 2 GB for one file" }
 }
 
 if ($Folder -eq 'all') {
     foreach ($f in $plugins.Keys) { Build-One $f }
     & $iscc /Q "/DVersion=$Version" "/DOutput=$out" "$PSScriptRoot\Instruments.iss"
     if ($LASTEXITCODE) { throw 'the installer that chooses failed' }
-    Write-Host 'TommyInstruments-Setup.exe'
+    Write-Host 'W-Instruments-Setup.exe'
 }
 else { Build-One $Folder }

@@ -1,11 +1,11 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Instruments.iss - one small installer that lets a person tick the Tommy plug-ins they want, fetches each one's own installer
+; Instruments.iss - one small installer that lets a person tick the W plug-ins they want, fetches each one's own installer
 ; from its latest GitHub release and runs it, quietly, with the same rights it was given itself. Made by installer\make.ps1 (Version,
 ; Output). It installs nothing of its own and leaves no uninstaller: each plug-in has its own in Windows' list of programs.
 
 [Setup]
 AppId={{B1859E5D-5E8A-41C9-9640-BA451C3954D1}
-AppName=Tommy Instruments
+AppName=W Instruments
 AppVersion={#Version}
 AppPublisher=Tommy Leonhardsen
 AppPublisherURL=https://github.com/aweussom/Wcommon
@@ -18,7 +18,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 OutputDir={#Output}
-OutputBaseFilename=TommyInstruments-Setup
+OutputBaseFilename=W-Instruments-Setup
 WizardStyle=modern
 
 [Languages]
@@ -30,20 +30,20 @@ Name: "all"; Description: "Everything"
 Name: "custom"; Description: "Let me choose"; Flags: iscustom
 
 [Components]
-Name: "TommyPiano"; Description: "Wpiano: acoustic pianos (a large download, about 900 MB)"; Types: all
-Name: "TommyEPiano"; Description: "Wepiano: Rhodes, Wurlitzer, Clavinet, FM pianos"; Types: all
-Name: "TommyOrgan"; Description: "Worgan: tonewheel and combo organs, with a rotary speaker"; Types: all
-Name: "TommyLeslie"; Description: "Wleslie: the rotary speaker as an effect"; Types: all
-Name: "TommyFX"; Description: "Wfx: equalizer, compressor, modulation, delay, reverb"; Types: all
-Name: "TommyMaster"; Description: "Wmaster: the whole mix as loud as records, never above -1 dBTP"; Types: all
-Name: "TommyRompler"; Description: "Wrompler: a General MIDI sample player, for the arranger styles (about 450 MB)"; Types: all
+Name: "Wpiano"; Description: "Wpiano: acoustic pianos (a large download, about 900 MB)"; Types: all
+Name: "Wepiano"; Description: "Wepiano: Rhodes, Wurlitzer, Clavinet, FM pianos"; Types: all
+Name: "Worgan"; Description: "Worgan: tonewheel and combo organs, with a rotary speaker"; Types: all
+Name: "Wleslie"; Description: "Wleslie: the rotary speaker as an effect"; Types: all
+Name: "Wfx"; Description: "Wfx: equalizer, compressor, modulation, delay, reverb"; Types: all
+Name: "Wmaster"; Description: "Wmaster: the whole mix as loud as records, never above -1 dBTP"; Types: all
+Name: "Wrompler"; Description: "Wrompler: a General MIDI sample player, for the arranger styles (about 450 MB)"; Types: all
 
 [Code]
 var
   Downloads: TDownloadWizardPage;
 
 const
-  Names = 'TommyPiano,TommyEPiano,TommyOrgan,TommyLeslie,TommyFX,TommyMaster,TommyRompler';
+  Names = 'Wpiano,Wepiano,Worgan,Wleslie,Wfx,Wmaster,Wrompler';
 
 function Chosen(): TArrayOfString;
 var
