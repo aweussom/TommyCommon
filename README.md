@@ -1,6 +1,6 @@
 # Tommy instruments: the common part
 
-**[Download all the W instruments for Windows (TommyInstruments-Setup.exe, 2 MB)](https://github.com/aweussom/Wcommon/releases/latest/download/TommyInstruments-Setup.exe)**: untick the ones you
+**[Download all the W instruments for Windows (W-Instruments-Setup.exe, 2 MB)](https://github.com/aweussom/Wcommon/releases/latest/download/W-Instruments-Setup.exe)**: untick the ones you
 don't want; it fetches each from its own repository and installs it. Windows 10 or 11, 64-bit; it installs the VST3 plug-in where every host looks for it. Windows may say the installer is from an
 unknown publisher (it is not code-signed): click *More info*, then *Run anyway*. Uninstall it under *Settings > Apps*.
 
@@ -20,15 +20,15 @@ change or by name, with one effect rack per track. They are ordinary VST3 plug-i
 
 | Plug-in | Folder | What | Uses from here | Installer |
 |---|---|---|---|---|
-| [Wepiano](https://github.com/aweussom/Wepiano) | `elpiano/` | electric pianos, Clavinet, FM | everything | [download](https://github.com/aweussom/Wepiano/releases/latest/download/TommyEPiano-Setup.exe) |
-| [Worgan](https://github.com/aweussom/Worgan) | `organ/` | tonewheel, combo, theatre and church organs | everything | [download](https://github.com/aweussom/Worgan/releases/latest/download/TommyOrgan-Setup.exe) |
-| [Wpiano](https://github.com/aweussom/Wpiano) | `piano/` | acoustic pianos, electric grand | everything | [download](https://github.com/aweussom/Wpiano/releases/latest/download/TommyPiano-Setup.exe) |
+| [Wepiano](https://github.com/aweussom/Wepiano) | `elpiano/` | electric pianos, Clavinet, FM | everything | [download](https://github.com/aweussom/Wepiano/releases/latest/download/Wepiano-Setup.exe) |
+| [Worgan](https://github.com/aweussom/Worgan) | `organ/` | tonewheel, combo, theatre and church organs | everything | [download](https://github.com/aweussom/Worgan/releases/latest/download/Worgan-Setup.exe) |
+| [Wpiano](https://github.com/aweussom/Wpiano) | `piano/` | acoustic pianos, electric grand | everything | [download](https://github.com/aweussom/Wpiano/releases/latest/download/Wpiano-Setup.exe) |
 | [Wacoustic](https://github.com/aweussom/Wacoustic) | `guitar/` | a steel-string guitar, computed as it is played: no samples | everything | none yet: built from source |
-| [Wleslie](https://github.com/aweussom/Wleslie) | `effects/` | rotary speaker, an effect | look, build script | [download](https://github.com/aweussom/Wleslie/releases/latest/download/TommyLeslie-Setup.exe) |
+| [Wleslie](https://github.com/aweussom/Wleslie) | `effects/` | rotary speaker, an effect | look, build script | [download](https://github.com/aweussom/Wleslie/releases/latest/download/Wleslie-Setup.exe) |
 | Wdrums | `drums/` | sampled drum kits, private | look, build script | |
-| [Wfx](https://github.com/aweussom/Wfx) | `effects/` | equalizer, compressor, modulation, delay, reverb for one track | look, build script | [download](https://github.com/aweussom/Wfx/releases/latest/download/TommyFX-Setup.exe) |
-| [Wmaster](https://github.com/aweussom/Wmaster) | `effects/` | the whole mix: auto level to a loudness, glue, tape, air, true-peak limiter | look, build script | [download](https://github.com/aweussom/Wmaster/releases/latest/download/TommyMaster-Setup.exe) |
-| [Wrompler](https://github.com/aweussom/Wrompler) | `sampler/` | plays sample sets by bank and program, for arranger styles in JJazzLab | build script | [download](https://github.com/aweussom/Wrompler/releases/latest/download/TommyRompler-Setup.exe) |
+| [Wfx](https://github.com/aweussom/Wfx) | `effects/` | equalizer, compressor, modulation, delay, reverb for one track | look, build script | [download](https://github.com/aweussom/Wfx/releases/latest/download/Wfx-Setup.exe) |
+| [Wmaster](https://github.com/aweussom/Wmaster) | `effects/` | the whole mix: auto level to a loudness, glue, tape, air, true-peak limiter | look, build script | [download](https://github.com/aweussom/Wmaster/releases/latest/download/Wmaster-Setup.exe) |
+| [Wrompler](https://github.com/aweussom/Wrompler) | `sampler/` | plays sample sets by bank and program, for arranger styles in JJazzLab | build script | [download](https://github.com/aweussom/Wrompler/releases/latest/download/Wrompler-Setup.exe) |
 
 The shell (panel, presets, MIDI learn, resampler, reverb, limiter and the MK8 effect chain) started from [ToneWerk](https://github.com/Michi71/ToneWerk) by Michi71 and has been changed and extended here (`UPSTREAM.md`). GPL-3.0-or-later.
 
